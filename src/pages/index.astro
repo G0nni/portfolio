@@ -1,17 +1,113 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Nicolas Cros — Développeur web" description="Voici comment je construis sur le web. Portfolio de Nicolas Cros, développeur web.">
+  <Nav />
+
+  <main class="px-6 md:px-12 max-w-5xl mx-auto">
+
+    <!-- Hero -->
+    <section class="min-h-[70vh] flex flex-col justify-center py-24">
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-6">Nicolas Cros — Gonni</p>
+        <h1 class="font-serif text-4xl md:text-6xl font-semibold leading-tight text-stone-900 mb-8">
+          Voici comment je construis sur le web.
+        </h1>
+        <p class="text-lg text-stone-500 leading-relaxed max-w-xl">
+          Développeur web. J'ai découvert le HTML sur un projet scolaire à thème Zelda — depuis, je construis des choses sur internet.
+        </p>
+        <div class="mt-12 flex flex-col sm:flex-row gap-4">
+          <a href="/histoire" class="inline-block px-6 py-3 bg-stone-900 text-stone-50 text-sm font-medium rounded hover:bg-stone-700 transition-colors">
+            Voir mon parcours
+          </a>
+          <a href="/projets" class="inline-block px-6 py-3 border border-stone-300 text-stone-700 text-sm font-medium rounded hover:border-stone-700 hover:text-stone-900 transition-colors">
+            Voir mes projets
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="border-t border-stone-200"></div>
+
+    <!-- Intro story teaser -->
+    <section class="py-24 grid md:grid-cols-2 gap-16 items-start">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-4">Une histoire</p>
+        <h2 class="font-serif text-3xl font-semibold text-stone-900 mb-6 leading-snug">
+          Des systèmes numériques à Next.js, en passant par Hyrule.
+        </h2>
+        <p class="text-stone-500 leading-relaxed mb-6">
+          J'ai pas commencé par le dev web. J'ai commencé par les réseaux, les systèmes, le matériel. Le web, c'est venu d'un TP scolaire où j'avais carte blanche sur le sujet. J'ai choisi Zelda. Le reste a suivi.
+        </p>
+        <a href="/histoire" class="text-sm font-medium text-stone-900 underline underline-offset-4 hover:text-stone-500 transition-colors">
+          Lire mon histoire →
+        </a>
+      </div>
+
+      <div class="space-y-8">
+        <div class="border-l-2 border-stone-200 pl-6">
+          <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-1">L'étincelle</p>
+          <p class="text-stone-600 text-sm leading-relaxed">Un TP HTML/CSS sur The Legend of Zelda. La première fois que j'ai vu ce que je construisais dans un navigateur.</p>
+        </div>
+        <div class="border-l-2 border-stone-200 pl-6">
+          <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-1">L'apprentissage</p>
+          <p class="text-stone-600 text-sm leading-relaxed">Un bachelor, un mastère, une alternance. Des projets. Des frameworks. Une stack T3 qu'on finit par trouver évidente.</p>
+        </div>
+        <div class="border-l-2 border-stone-800 pl-6">
+          <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-1">Aujourd'hui</p>
+          <p class="text-stone-600 text-sm leading-relaxed">Je construis des projets qui existent vraiment, pour des gens qui en ont besoin. Et je cherche à retrouver le kiff du début.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="border-t border-stone-200"></div>
+
+    <!-- Projects teaser -->
+    <section class="py-24">
+      <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-4">Projets</p>
+      <h2 class="font-serif text-3xl font-semibold text-stone-900 mb-12 max-w-xl leading-snug">
+        Trois projets. Trois étapes différentes.
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        {[
+          { step: 1, title: "soso-dedeck.fr", desc: "Site vitrine pour une artiste freelance. Premier vrai projet pour quelqu'un d'autre." },
+          { step: 2, title: "Artist Discovery", desc: "Plateforme pour les artistes indépendants. Un problème réel, une solution from scratch." },
+          { step: 3, title: "An Individual", desc: "Un blog personnel. Le projet le plus honnête — construit pour moi, sans pression." },
+        ].map(p => (
+          <div class="border-t-2 border-stone-200 pt-6">
+            <span class="text-xs font-medium text-stone-400 uppercase tracking-widest">Étape {p.step}</span>
+            <h3 class="font-serif text-lg font-semibold text-stone-900 mt-2 mb-2">{p.title}</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <a href="/projets" class="text-sm font-medium text-stone-900 underline underline-offset-4 hover:text-stone-500 transition-colors">
+        Voir tous les projets →
+      </a>
+    </section>
+
+    <!-- CTA contact -->
+    <section class="py-24 border-t border-stone-200">
+      <div class="max-w-xl">
+        <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-4">Contact</p>
+        <h2 class="font-serif text-3xl font-semibold text-stone-900 mb-6 leading-snug">
+          Vous avez un projet ? Je suis là.
+        </h2>
+        <p class="text-stone-500 leading-relaxed mb-8">
+          Même flou, même embryonnaire. Si vous construisez quelque chose sur le web et que vous cherchez quelqu'un pour vous aider, parlons-en.
+        </p>
+        <a href="/contact" class="inline-block px-6 py-3 bg-stone-900 text-stone-50 text-sm font-medium rounded hover:bg-stone-700 transition-colors">
+          Me contacter
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>

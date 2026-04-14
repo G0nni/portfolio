@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const chapters = [
+  {
+    label: "Le début",
+    year: "2015",
+    title: "Je savais pas quoi faire — comme tout le monde.",
+    body: `Parcoursup. Une porte ouverte. Des machines, des câbles, des réseaux. J'ai trouvé ça intéressant à première vue, alors j'y suis allé. BAC PRO Systèmes Numériques et Réseaux. Rien à voir avec du code, encore moins avec des sites web. Mais c'était un point de départ.`,
+  },
+  {
+    label: "L'étincelle",
+    year: "2016",
+    title: "Un TP. Un sujet libre. J'ai choisi Zelda.",
+    body: `En seconde, un TP : faire un projet web en HTML/CSS sur le sujet qu'on voulait. J'ai choisi The Legend of Zelda. Je savais pas vraiment ce que je faisais — mais ce truc s'affichait dans mon navigateur, j'avais construit quelque chose. Ce sentiment-là, c'est lui qui a tout changé.`,
+  },
+  {
+    label: "La formation",
+    year: "2018–2023",
+    title: "Du BTS au Mastère. De HTML à la stack T3.",
+    body: `Bachelor informatique, puis Mastère. De plus en plus de web, de plus en plus de JavaScript. React, puis Next.js. Une alternance où j'ai touché à des fonctionnalités de Next que je savais même pas qu'elles existaient — et dont je me suis servi après. C'est ça l'apprentissage : découvrir ce qui est possible, même quand t'es pas sûr de comprendre encore.`,
+  },
+  {
+    label: "Les projets",
+    year: "2022–2024",
+    title: "Construire pour de vrais gens.",
+    body: `Un site pour Soso, une artiste freelance. Une plateforme pour les artistes indépendants qui galèrent à se faire voir. Un blog personnel que j'ai jamais vraiment utilisé mais qui existe quand même. Ces projets ont tous un point commun : ils répondent à un problème réel. Pas des exercices — des choses qui fonctionnent et que des gens utilisent.`,
+  },
+  {
+    label: "Aujourd'hui",
+    year: "2025–",
+    title: "Chercher à retrouver le kiff.",
+    body: `Je suis honnête : y'a eu des moments où j'ai perdu la flamme. Le travail, la routine, l'impression de ne plus vraiment construire. Ce portfolio est une tentative de revenir à ce qui m'a donné envie au départ — voir des nouvelles technos passer, partir de zéro sur un projet, comprendre pourquoi les choses fonctionnent comme elles fonctionnent.`,
+  },
+];
+---
+
+<Layout title="Mon histoire — Nicolas Cros" description="Comment un TP sur Zelda m'a amené à faire du dev web. Le parcours de Nicolas Cros.">
+  <Nav />
+
+  <main class="px-6 md:px-12 max-w-5xl mx-auto">
+
+    <section class="pt-16 pb-24 max-w-2xl">
+      <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-6">Mon histoire</p>
+      <h1 class="font-serif text-4xl md:text-5xl font-semibold leading-tight text-stone-900 mb-8">
+        Comment je suis arrivé au dev web.
+      </h1>
+      <p class="text-lg text-stone-500 leading-relaxed">
+        Pas une révélation. Pas un plan. Un TP sur Zelda et beaucoup de curiosité.
+      </p>
+    </section>
+
+    <!-- Timeline -->
+    <section class="pb-24">
+      <div class="space-y-16 max-w-2xl">
+        {chapters.map((chapter) => (
+          <div class="grid grid-cols-[80px_1fr] gap-8">
+            <div class="text-right pt-1">
+              <p class="text-xs font-medium text-stone-400 uppercase tracking-wider">{chapter.year}</p>
+            </div>
+            <div class="border-l-2 border-stone-200 pl-8 pb-2">
+              <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-2">{chapter.label}</p>
+              <h2 class="font-serif text-xl font-semibold text-stone-900 mb-4">{chapter.title}</h2>
+              <p class="text-stone-500 leading-relaxed text-[15px]">{chapter.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bridge to projects -->
+    <section class="py-16 border-t border-stone-200">
+      <div class="max-w-xl">
+        <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-4">La preuve concrète</p>
+        <h2 class="font-serif text-2xl font-semibold text-stone-900 mb-4 leading-snug">
+          Les projets sont ce que le parcours a produit.
+        </h2>
+        <p class="text-stone-500 leading-relaxed mb-8">
+          Pas des exercices scolaires — des choses que j'ai construites, qui existent, et dont je peux parler.
+        </p>
+        <a href="/projets" class="inline-block px-6 py-3 bg-stone-900 text-stone-50 text-sm font-medium rounded hover:bg-stone-700 transition-colors">
+          Voir mes projets
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>

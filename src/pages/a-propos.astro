@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="À propos — Nicolas Cros" description="Qui est Nicolas Cros, développeur web.">
+  <Nav />
+
+  <main class="px-6 md:px-12 max-w-5xl mx-auto">
+
+    <section class="pt-16 pb-24 max-w-2xl">
+      <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-6">À propos</p>
+      <h1 class="font-serif text-4xl md:text-5xl font-semibold leading-tight text-stone-900 mb-12">
+        Qui je suis.
+      </h1>
+
+      <div class="space-y-6 text-stone-600 leading-relaxed text-[15px]">
+        <p>
+          Je m'appelle Nicolas Cros — Gonni sur internet. J'ai 24 ans. J'ai fait un BAC PRO, un BTS, un Bachelor, un Mastère — tout en informatique, même si j'ai mis du temps à trouver ce qui m'intéressait vraiment dedans.
+        </p>
+        <p>
+          Ce qui m'intéresse vraiment, c'est le web. Comprendre pourquoi les choses fonctionnent, construire des projets qui résolvent de vrais problèmes, et pas juste empiler des technologies pour faire bien sur un CV.
+        </p>
+        <p>
+          J'ai une préférence pour les stacks propres et directes. Beaucoup de Next.js, React, TypeScript — la stack T3 en particulier, qui a l'air overkill jusqu'au moment où elle devient évidente. J'ai aussi touché à Remix, Astro (ce site), et je continue d'apprendre.
+        </p>
+      </div>
+    </section>
+
+    <!-- Comment je travaille -->
+    <section class="pb-24 border-t border-stone-200 pt-16">
+      <h2 class="font-serif text-2xl font-semibold text-stone-900 mb-10">Comment je travaille.</h2>
+
+      <div class="grid md:grid-cols-2 gap-10 max-w-2xl">
+        {[
+          {
+            title: "Je comprends avant de coder",
+            body: "Si je comprends pas le problème, je bloque. Pas par perfectionnisme — parce que construire sans comprendre produit des trucs qui ne correspondent pas vraiment à ce qu'on cherche.",
+          },
+          {
+            title: "Je vise la simplicité",
+            body: "Pas d'architecture impressionnante pour rien. Le bon outil pour le bon problème. Une solution qui marche et qu'on peut maintenir, c'est mieux qu'une solution élégante que personne peut toucher.",
+          },
+          {
+            title: "J'aime les contraintes",
+            body: "Un périmètre serré oblige à bien penser. Quand y'a pas de contrainte, on peut tout faire — et souvent on fait trop. Les contraintes m'aident à prioriser ce qui compte vraiment.",
+          },
+          {
+            title: "Je construis des trucs qui existent",
+            body: "Pas juste des projets de démo. Des sites que des gens utilisent, des plateformes qui tournent. La différence entre un projet scolaire et un vrai projet, c'est que le vrai projet existe même quand t'as fini de le construire.",
+          },
+        ].map(item => (
+          <div>
+            <h3 class="font-serif text-base font-semibold text-stone-900 mb-2">{item.title}</h3>
+            <p class="text-sm text-stone-500 leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- En dehors du code -->
+    <section class="pb-24 border-t border-stone-200 pt-16 max-w-2xl">
+      <h2 class="font-serif text-2xl font-semibold text-stone-900 mb-6">En dehors du code.</h2>
+      <div class="space-y-4 text-stone-500 leading-relaxed text-[15px]">
+        <p>
+          Je lis beaucoup — des romans, des mangas. J'aime les histoires bien racontées, et ça influence probablement la façon dont j'aborde ce portfolio.
+        </p>
+        <p>
+          Je dessine aussi, même si moins qu'avant. Et j'apprécie beaucoup le travail des artistes — mes amis qui créent, et des inconnus que je croise sur internet. C'est d'ailleurs de là que vient Artist Discovery : une envie de rendre visible ce qui mérite de l'être.
+        </p>
+        <p>
+          Ces deux choses — les histoires et les images — me rappellent que le meilleur travail est souvent celui qui dit quelque chose, pas juste celui qui fonctionne.
+        </p>
+      </div>
+    </section>
+
+    <!-- Ce que je cherche -->
+    <section class="pb-24 border-t border-stone-200 pt-16 max-w-2xl">
+      <h2 class="font-serif text-2xl font-semibold text-stone-900 mb-6">Ce que je cherche.</h2>
+      <div class="space-y-4 text-stone-500 leading-relaxed text-[15px]">
+        <p>
+          Des projets web qui ont du sens — des sites, des outils, des applications pour des gens qui en ont besoin.
+        </p>
+        <p>
+          Et honnêtement : retrouver la motivation que j'avais quand je découvrais de nouvelles technos, quand un projet from scratch était une aventure plutôt qu'une tâche.
+        </p>
+      </div>
+      <div class="mt-8">
+        <a href="/contact" class="inline-block px-6 py-3 bg-stone-900 text-stone-50 text-sm font-medium rounded hover:bg-stone-700 transition-colors">
+          Discutons-en
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>

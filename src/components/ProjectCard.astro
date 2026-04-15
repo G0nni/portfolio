@@ -13,7 +13,7 @@ interface Props {
 const { step, title, context, learned, result, tags = [], link, image } = Astro.props;
 ---
 
-<article class="group border-l-2 border-stone-200 pl-8 py-2 hover:border-stone-800 transition-colors duration-300">
+<article class="group border-l-2 border-stone-200 pl-8 py-2 hover:border-stone-800 transition-colors duration-300 reveal">
   {image && (
     <div class="mb-6 -ml-8 pl-8">
       <img

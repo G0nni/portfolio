@@ -12,14 +12,14 @@ import Footer from '../components/Footer.astro';
     <!-- Hero -->
     <section class="min-h-[70vh] flex flex-col justify-center py-24">
       <div class="max-w-2xl">
-        <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-6">Nicolas Cros — Gonni</p>
-        <h1 class="font-serif text-4xl md:text-6xl font-semibold leading-tight text-stone-900 mb-8">
+        <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-6 fade-up" style="animation-delay: 0s">Nicolas Cros — Gonni</p>
+        <h1 class="font-serif text-4xl md:text-6xl font-semibold leading-tight text-stone-900 mb-8 fade-up" style="animation-delay: 0.1s">
           Voici comment je construis sur le web.
         </h1>
-        <p class="text-lg text-stone-500 leading-relaxed max-w-xl">
+        <p class="text-lg text-stone-500 leading-relaxed max-w-xl fade-up" style="animation-delay: 0.22s">
           Développeur web. J'ai découvert le HTML sur un projet scolaire à thème Zelda — depuis, je construis des choses sur internet.
         </p>
-        <div class="mt-12 flex flex-col sm:flex-row gap-4">
+        <div class="mt-12 flex flex-col sm:flex-row gap-4 fade-up" style="animation-delay: 0.36s">
           <a href="/histoire" class="inline-block px-6 py-3 bg-stone-900 text-stone-50 text-sm font-medium rounded hover:bg-stone-700 transition-colors">
             Voir mon parcours
           </a>
@@ -33,7 +33,7 @@ import Footer from '../components/Footer.astro';
     <div class="border-t border-stone-200"></div>
 
     <!-- Intro story teaser -->
-    <section class="py-24 grid md:grid-cols-2 gap-16 items-start">
+    <section class="py-24 grid md:grid-cols-2 gap-16 items-start reveal">
       <div>
         <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-4">Une histoire</p>
         <h2 class="font-serif text-3xl font-semibold text-stone-900 mb-6 leading-snug">
@@ -66,7 +66,7 @@ import Footer from '../components/Footer.astro';
     <div class="border-t border-stone-200"></div>
 
     <!-- Projects teaser -->
-    <section class="py-24">
+    <section class="py-24 reveal">
       <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-4">Projets</p>
       <h2 class="font-serif text-3xl font-semibold text-stone-900 mb-12 max-w-xl leading-snug">
         Trois projets. Trois étapes différentes.
@@ -92,7 +92,7 @@ import Footer from '../components/Footer.astro';
     </section>
 
     <!-- CTA contact -->
-    <section class="py-24 border-t border-stone-200">
+    <section class="py-24 border-t border-stone-200 reveal">
       <div class="max-w-xl">
         <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-4">Contact</p>
         <h2 class="font-serif text-3xl font-semibold text-stone-900 mb-6 leading-snug">

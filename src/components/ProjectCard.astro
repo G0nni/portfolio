@@ -7,12 +7,22 @@ interface Props {
   result: string;
   tags?: string[];
   link?: string;
+  image?: string;
 }
 
-const { step, title, context, learned, result, tags = [], link } = Astro.props;
+const { step, title, context, learned, result, tags = [], link, image } = Astro.props;
 ---
 
 <article class="group border-l-2 border-stone-200 pl-8 py-2 hover:border-stone-800 transition-colors duration-300">
+  {image && (
+    <div class="mb-6 -ml-8 pl-8">
+      <img
+        src={image}
+        alt={title}
+        class="w-full rounded border border-stone-200 shadow-sm"
+      />
+    </div>
+  )}
   <span class="text-xs font-medium text-stone-400 uppercase tracking-widest">Étape {step}</span>
   <h3 class="font-serif text-xl font-semibold text-stone-900 mt-2 mb-4">
     {link ? (

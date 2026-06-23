@@ -15,16 +15,27 @@ import Footer from '../components/Footer.astro';
         Qui je suis.
       </h1>
 
-      <div class="space-y-6 text-stone-600 leading-relaxed text-[15px] fade-up" style="animation-delay: 0.22s">
-        <p>
-          Je m'appelle Nicolas Cros — Gonni sur internet. J'ai 24 ans. J'ai fait un BAC PRO, un BTS, un Bachelor, un Mastère — tout en informatique, même si j'ai mis du temps à trouver ce qui m'intéressait vraiment dedans.
-        </p>
-        <p>
-          Ce qui m'intéresse vraiment, c'est le web. Comprendre pourquoi les choses fonctionnent, construire des projets qui résolvent de vrais problèmes, et pas juste empiler des technologies pour faire bien sur un CV.
-        </p>
-        <p>
-          J'ai une préférence pour les stacks propres et directes. Beaucoup de Next.js, React, TypeScript — la stack T3 en particulier, qui a l'air overkill jusqu'au moment où elle devient évidente. J'ai aussi touché à Remix, Astro (ce site), et je continue d'apprendre.
-        </p>
+      <!-- Portrait + intro -->
+      <div class="grid sm:grid-cols-[160px_1fr] gap-8 items-start fade-up" style="animation-delay: 0.22s">
+        <img
+          src="/me.jpg"
+          alt="Nicolas Cros"
+          width="160"
+          height="200"
+          loading="eager"
+          class="w-40 h-50 object-cover rounded border border-stone-200 grayscale hover:grayscale-0 transition-all duration-500"
+        />
+        <div class="space-y-6 text-stone-600 leading-relaxed text-[15px]">
+          <p>
+            Je m'appelle Nicolas Cros, Gonni sur internet, et j'ai 24 ans. J'ai enchaîné un BAC PRO, un BTS, un Bachelor puis un Mastère, tous en informatique, même si j'ai mis un certain temps à trouver ce qui m'intéressait vraiment là-dedans.
+          </p>
+          <p>
+            Ce qui me passionne, c'est le web : comprendre pourquoi les choses fonctionnent, et construire des projets qui résolvent de vrais problèmes plutôt que d'empiler des technos pour faire joli sur un CV.
+          </p>
+          <p>
+            J'ai un faible pour les stacks propres et directes. Beaucoup de Next.js, React et TypeScript, avec une affection particulière pour la stack T3, qui paraît surdimensionnée jusqu'au jour où elle devient évidente. J'ai aussi touché à Remix et à Astro (ce site en est fait), et je continue d'apprendre.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -36,19 +47,19 @@ import Footer from '../components/Footer.astro';
         {[
           {
             title: "Je comprends avant de coder",
-            body: "Si je comprends pas le problème, je bloque. Pas par perfectionnisme — parce que construire sans comprendre produit des trucs qui ne correspondent pas vraiment à ce qu'on cherche.",
+            body: "Tant que je n'ai pas saisi le problème, je bloque. Pas par perfectionnisme, mais parce que construire sans comprendre finit toujours par produire quelque chose qui rate la cible.",
           },
           {
             title: "Je vise la simplicité",
-            body: "Pas d'architecture impressionnante pour rien. Le bon outil pour le bon problème. Une solution qui marche et qu'on peut maintenir, c'est mieux qu'une solution élégante que personne ne peut toucher.",
+            body: "Pas d'architecture impressionnante pour le plaisir. Le bon outil pour le bon problème. Une solution qui marche et qu'on peut maintenir vaut mieux qu'une solution élégante à laquelle personne n'ose toucher.",
           },
           {
             title: "J'aime les contraintes",
-            body: "Un périmètre serré oblige à bien penser. Quand y'a pas de contrainte, on peut tout faire — et souvent on fait trop. Les contraintes m'aident à prioriser ce qui compte vraiment.",
+            body: "Un périmètre serré force à bien réfléchir. Sans contrainte, on peut tout faire, et souvent on en fait trop. Les limites m'aident à garder ce qui compte vraiment.",
           },
           {
             title: "Je construis des trucs qui existent",
-            body: "Pas juste des projets de démo. Des sites que des gens utilisent, des plateformes qui tournent. La différence entre un projet scolaire et un vrai projet, c'est que le vrai projet existe même quand t'as fini de le construire.",
+            body: "Pas juste des démos. Des sites que des gens utilisent, des plateformes qui tournent pour de vrai. La différence avec un projet d'école, c'est qu'un vrai projet continue d'exister une fois qu'on a fini de le construire.",
           },
         ].map(item => (
           <div>
@@ -64,13 +75,13 @@ import Footer from '../components/Footer.astro';
       <h2 class="font-serif text-2xl font-semibold text-stone-900 mb-6">En dehors du code.</h2>
       <div class="space-y-4 text-stone-500 leading-relaxed text-[15px]">
         <p>
-          Je lis beaucoup — des romans, des mangas. J'aime les histoires bien racontées, et ça influence probablement la façon dont j'aborde ce portfolio.
+          Je lis beaucoup, des romans comme des mangas. J'aime les histoires bien racontées, et ça déteint sans doute sur ma façon d'aborder ce portfolio.
         </p>
         <p>
-          Je dessine aussi, même si moins qu'avant. Et j'apprécie beaucoup le travail des artistes — mes amis qui créent, et des inconnus que je croise sur internet. C'est d'ailleurs de là que vient Artist Discovery : une envie de rendre visible ce qui mérite de l'être.
+          Je dessine aussi, même si moins qu'avant. Et j'apprécie énormément le travail des artistes, mes amis qui créent comme des inconnus croisés sur internet. C'est d'ailleurs de là qu'est née Artist Discovery : l'envie de rendre visible ce qui mérite de l'être.
         </p>
         <p>
-          Ces deux choses — les histoires et les images — me rappellent que le meilleur travail est souvent celui qui dit quelque chose, pas juste celui qui fonctionne.
+          Ces deux choses, les histoires et les images, me rappellent que le meilleur travail est souvent celui qui dit quelque chose, pas seulement celui qui fonctionne.
         </p>
       </div>
     </section>
@@ -80,10 +91,10 @@ import Footer from '../components/Footer.astro';
       <h2 class="font-serif text-2xl font-semibold text-stone-900 mb-6">Ce que je cherche.</h2>
       <div class="space-y-4 text-stone-500 leading-relaxed text-[15px]">
         <p>
-          Des projets web qui ont du sens — des sites, des outils, des applications pour des gens qui en ont besoin.
+          Des projets web qui ont du sens : des sites, des outils, des applications pour des gens qui en ont réellement besoin.
         </p>
         <p>
-          Et honnêtement : retrouver la motivation que j'avais quand je découvrais de nouvelles technos, quand un projet from scratch était une aventure plutôt qu'une tâche.
+          Et, pour être franc, retrouver la motivation que j'avais quand chaque nouvelle techno était une découverte et qu'un projet from scratch ressemblait à une aventure plutôt qu'à une tâche de plus.
         </p>
       </div>
       <div class="mt-8">

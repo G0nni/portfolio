@@ -1,0 +1,36 @@
+---
+interface Props {
+  user: string;
+  domain: string;
+  class?: string;
+}
+
+const { user, domain, class: className = "" } = Astro.props;
+---
+
+<a
+  class={className}
+  data-email-user={user}
+  data-email-domain={domain}
+  href="#"
+  rel="nofollow"
+>
+  <span data-email-text>Afficher l'adresse</span>
+</a>
+<noscript>
+  <span class="block text-sm text-stone-400">Activez JavaScript pour afficher l'adresse, ou passez par LinkedIn ci-contre.</span>
+</noscript>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-email-user]').forEach((el) => {
+    const user = el.getAttribute('data-email-user');
+    const domain = el.getAttribute('data-email-domain');
+    if (!user || !domain) return;
+
+    const address = `${user}@${domain}`;
+    el.href = `mailto:${address}`;
+
+    const textEl = el.querySelector('[data-email-text]');
+    if (textEl) textEl.textContent = address;
+  });
+</script>

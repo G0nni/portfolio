@@ -3,6 +3,10 @@
 @theme {
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-serif: 'Lora', Georgia, serif;
+
+  /* Section "Atelier" — ambiance établi/kraft, distincte du reste du site */
+  --color-kraft: #f4f1ec;
+  --color-kraft-border: #d0c9bd;
 }
 
 /* ── Animations ── */

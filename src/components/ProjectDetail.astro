@@ -1,0 +1,155 @@
+---
+import ImagePlaceholder from './ImagePlaceholder.astro';
+
+interface ImageRef {
+  src?: string;
+  alt: string;
+  w: number;
+  h: number;
+  expected?: string;
+}
+
+interface Props {
+  kicker: string;
+  title: string;
+  context: string;
+  process: string;
+  learned: string;
+  tags: string[];
+  link: string | null;
+  linkLabel?: string | null;
+  noLinkNote?: string | null;
+  rotationPrimary: number;
+  rotationSecondary: number;
+  primaryImage: ImageRef | null;
+  primaryExpected?: string;
+  primaryCaption?: string;
+  secondaryImage: ImageRef | null;
+  secondaryCaption?: string;
+  testimonial: boolean;
+  notes: string[];
+  variant: 'paper' | 'kraft';
+}
+
+const {
+  kicker,
+  title,
+  context,
+  process,
+  learned,
+  tags,
+  link,
+  linkLabel,
+  noLinkNote,
+  rotationPrimary,
+  rotationSecondary,
+  primaryImage,
+  primaryExpected,
+  primaryCaption,
+  secondaryImage,
+  secondaryCaption,
+  testimonial,
+  notes,
+  variant,
+} = Astro.props;
+---
+
+<article>
+  <div class="max-w-5xl mx-auto px-6 md:px-12 py-16 md:py-20">
+
+    <!-- meta -->
+    <div class="reveal flex flex-wrap items-baseline justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-2">{kicker}</p>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold tracking-tight text-stone-900">{title}</h2>
+      </div>
+      {link ? (
+        <a href={link} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-stone-900 underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900 transition-colors">
+          {linkLabel}
+        </a>
+      ) : noLinkNote ? (
+        <span class="text-xs font-serif italic text-stone-400 max-w-[220px] text-right">{noLinkNote}</span>
+      ) : null}
+    </div>
+
+    <!-- capture principale + texte -->
+    <div class="reveal flex flex-wrap gap-10 items-start mb-14">
+      {primaryImage ? (
+        <ImagePlaceholder
+          src={primaryImage.src}
+          alt={primaryImage.alt}
+          intrinsicWidth={primaryImage.w}
+          intrinsicHeight={primaryImage.h}
+          displayHeight={260}
+          frameWidth={420}
+          rotate={rotationPrimary}
+          caption={primaryCaption ?? `[TEXTE PROVISOIRE, légende à rédiger, ${title}]`}
+          variant={variant}
+        />
+      ) : (
+        <ImagePlaceholder
+          alt={`Capture d'écran de ${title}`}
+          intrinsicWidth={1280}
+          intrinsicHeight={780}
+          displayHeight={260}
+          frameWidth={420}
+          rotate={rotationPrimary}
+          caption={primaryCaption ?? `[TEXTE PROVISOIRE, légende à rédiger, ${title}]`}
+          expectedFilename={primaryExpected}
+          variant={variant}
+        />
+      )}
+      <div class="flex-1 min-w-[280px] flex flex-col gap-7">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-2">Contexte</p>
+          <p class="text-stone-600 leading-relaxed">{context}</p>
+        </div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-2">Déroulé</p>
+          <p class="text-stone-600 leading-relaxed">{process}</p>
+        </div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-2">Ce que j'ai appris</p>
+          <p class="text-stone-600 leading-relaxed">{learned}</p>
+        </div>
+        {tags.length > 0 && (
+          <div class="flex flex-wrap gap-2 pt-1">
+            {tags.map(tag => (
+              <span class="text-xs px-2 py-1 bg-white/60 border border-stone-200 rounded text-stone-500">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- capture secondaire + témoignage / annotations -->
+    <div class="reveal flex flex-wrap gap-10 items-start">
+      {secondaryImage && (
+        <ImagePlaceholder
+          src={secondaryImage.src}
+          alt={secondaryImage.alt}
+          intrinsicWidth={secondaryImage.w}
+          intrinsicHeight={secondaryImage.h}
+          displayHeight={160}
+          frameWidth={260}
+          rotate={rotationSecondary}
+          caption={secondaryCaption ?? `[TEXTE PROVISOIRE, légende à rédiger]`}
+          expectedFilename={secondaryImage.expected}
+          variant={variant}
+        />
+      )}
+      <div class:list={["flex-1 flex flex-col gap-5", secondaryImage ? "min-w-[240px]" : "max-w-xl"]}>
+        {testimonial && (
+          <blockquote class="border-l-2 border-stone-200 pl-5">
+            <p class="font-serif italic text-lg text-stone-500 leading-relaxed">[TÉMOIGNAGE CLIENT À VENIR]</p>
+            <p class="text-sm text-stone-400 mt-3">[Nom et rôle du témoin à ajouter]</p>
+          </blockquote>
+        )}
+        {notes.map(note => (
+          <p class="font-serif italic text-sm text-stone-500 leading-relaxed">{note}</p>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</article>

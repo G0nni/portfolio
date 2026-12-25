@@ -1,10 +1,10 @@
-// Les quatre livres de l'étagère. Pour changer une phrase ou une taille, c'est ici.
+// Les quatre livres de l'étagère. Pour changer un titre ou une taille, c'est ici.
+// La phrase de chaque livre ouvert est écrite par son composant (Web.astro, Romans.astro…).
 // Les couleurs de la page quand un livre est ouvert sont dans src/styles/refonte.css.
 
 export interface Livre {
   id: string;
   titre: string;
-  phrase?: string; // remplace la phrase d'accueil ; sans elle, c'est le composant du livre qui l'écrit
   couleur: string; // couleur du dos
   largeur: number; // part de la largeur de l'étagère
   hauteur: number; // en % de la hauteur de l'étagère
@@ -19,7 +19,6 @@ export const livres: Livre[] = [
   {
     id: 'web',
     titre: 'Le web',
-    phrase: "Voilà ce qu'il y a sous cette page. Tu peux descendre, c'est ouvert jusqu'en bas.",
     couleur: '#a8324b',
     largeur: 88,
     hauteur: 86,

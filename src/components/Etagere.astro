@@ -14,12 +14,12 @@ const rangee = [
 ];
 ---
 
-<div class="rayon">
+<div class="etagere">
   {rangee.map((l, i) => {
     const style = `flex-grow: ${l.largeur}; height: ${l.hauteur}%; background-color: ${l.couleur}; animation-delay: ${i * 70}ms`;
 
     return 'id' in l ? (
-      <button type="button" class="livre" data-id={l.id} data-phrase={l.phrase} aria-pressed="false" style={style}>
+      <button type="button" class="livre" data-id={l.id} aria-pressed="false" style={style}>
         <span class="trait" />
         <span class="titre">{l.titre}</span>
         <span class="trait" />
@@ -37,7 +37,8 @@ const rangee = [
 </div>
 
 <style>
-  .rayon {
+  /* gap, --arrondi et --angle : le livre « Le web » les change en direct (Web.astro). */
+  .etagere {
     --h: 236px;
     display: flex;
     align-items: flex-end;
@@ -75,7 +76,13 @@ const rangee = [
     background: var(--color-creme);
   }
 
-  button.livre { cursor: pointer; }
+  /* Les quatre vrais livres. Les livres décoratifs gardent leur arrondi et restent droits. */
+  button.livre {
+    border-radius: var(--arrondi, 4px) var(--arrondi, 4px) 0 0;
+    rotate: var(--angle, 0deg);
+    transform-origin: 50% 100%;
+    cursor: pointer;
+  }
   button.livre:hover { filter: brightness(1.14); }
   button.livre[aria-pressed='true'] { transform: translateY(-24px); }
 
@@ -103,7 +110,7 @@ const rangee = [
   }
 
   @media (min-width: 768px) {
-    .rayon { --h: 430px; }
+    .etagere { --h: 430px; }
   }
 
   @keyframes monte {

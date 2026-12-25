@@ -1,0 +1,120 @@
+---
+// Le livre « Le web » : le CSS de l'étagère, avec de vrais curseurs.
+// Chaque curseur écrit sa propriété sur .etagere (voir Etagere.astro), qui l'utilise.
+
+const reglages = [
+  { nom: 'gap', min: 0, max: 24, depart: 3, unite: 'px' },
+  { nom: '--arrondi', min: 0, max: 40, depart: 4, unite: 'px' },
+  { nom: '--angle', min: -12, max: 12, depart: 0, unite: 'deg' },
+  { nom: '--teinte', min: 0, max: 360, depart: 346, unite: '' },
+];
+---
+
+<div class="web">
+  <div class="css max-w-[500px]">
+    <div>{'.etagere {'}</div>
+    {reglages.map((r) => (
+      <div class="reglage">
+        <label for={`reglage${r.nom}`}>{r.nom}:</label>
+        <input
+          type="range"
+          id={`reglage${r.nom}`}
+          min={r.min}
+          max={r.max}
+          value={r.depart}
+          aria-valuetext={r.depart + r.unite}
+          data-nom={r.nom}
+          data-unite={r.unite}
+        />
+        <output for={`reglage${r.nom}`}>{r.depart + r.unite};</output>
+      </div>
+    ))}
+    <div>{'}'}</div>
+  </div>
+  <button type="button" class="remettre petit">Tout remettre</button>
+</div>
+
+<script>
+  const page = document.documentElement;
+  const etagere = document.querySelector<HTMLElement>('.etagere')!;
+  const phrase = document.querySelector<HTMLElement>('#phrase')!;
+  const curseurs = document.querySelectorAll<HTMLInputElement>('.web input');
+
+  // Écrit la valeur du curseur sur l'étagère, et l'affiche à droite.
+  function appliquer(curseur: HTMLInputElement) {
+    const { nom, unite } = curseur.dataset as { nom: string; unite: string };
+    const valeur = curseur.value + unite;
+    etagere.style.setProperty(nom, valeur);
+    curseur.nextElementSibling!.textContent = valeur + ';';
+    curseur.setAttribute('aria-valuetext', valeur);
+
+    // La teinte change aussi les couleurs de toute la page (refonte.css).
+    if (nom === '--teinte') {
+      const depart = curseur.value === curseur.defaultValue;
+      page.toggleAttribute('data-teinte', !depart);
+      if (depart) page.style.removeProperty('--teinte');
+      else page.style.setProperty('--teinte', curseur.value);
+    }
+  }
+
+  // Revient aux valeurs de départ : l'étagère reprend celles de son CSS.
+  function remettre() {
+    curseurs.forEach((curseur) => {
+      curseur.value = curseur.defaultValue;
+      appliquer(curseur);
+      etagere.style.removeProperty(curseur.dataset.nom!);
+    });
+  }
+
+  curseurs.forEach((curseur) => curseur.addEventListener('input', () => appliquer(curseur)));
+  document.querySelector('.web .remettre')!.addEventListener('click', remettre);
+
+  // Hero.astro prévient quand un livre s'ouvre ou se ferme : on remet tout à zéro.
+  document.addEventListener('livre', (e) => {
+    remettre();
+    if ((e as CustomEvent<string | null>).detail === 'web') {
+      phrase.textContent = "Cette étagère, c'est du CSS. Change les valeurs, elle suit.";
+    }
+  });
+</script>
+
+<style>
+  /* display: none sort aussi les curseurs de l'ordre de Tab. */
+  .web {
+    display: none;
+    flex-direction: column;
+    gap: inherit; /* le même écart que le reste du texte */
+  }
+  :global(html[data-livre='web']) .web { display: flex; }
+
+  .css {
+    font-family: ui-monospace, Consolas, Menlo, monospace;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .reglage {
+    display: grid;
+    grid-template-columns: 6.4em 1fr 4em;
+    align-items: center;
+    gap: 14px;
+    min-height: 34px;
+    padding-left: 1.2em;
+  }
+  .reglage input {
+    width: 100%;
+    min-width: 0;
+    height: 24px;
+    accent-color: var(--color-or);
+    cursor: pointer;
+  }
+  .reglage output {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .remettre {
+    align-self: flex-start;
+    padding: 4px 0;
+  }
+</style>

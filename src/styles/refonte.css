@@ -23,6 +23,14 @@
 [data-livre='jrpg']   { --fond: #35204f; --clair: #523673; --pale: #e0d8ec; }
 [data-livre='dessin'] { --fond: #5e2e12; --clair: #83451f; --pale: #f2ddc8; }
 
+/* Le curseur --teinte du livre « Le web » (Web.astro) écrit --teinte et data-teinte sur <html>.
+   À 346, la valeur de départ, il les enlève : on garde les couleurs ci-dessus. */
+:root[data-teinte] {
+  --fond: hsl(var(--teinte) 60% 23%);
+  --clair: hsl(var(--teinte) 50% 35%);
+  --pale: hsl(var(--teinte) 45% 89%);
+}
+
 html { scroll-behavior: smooth; }
 
 /* Pour que la navbar ne cache pas le haut des rubriques. */
@@ -52,31 +60,6 @@ button:focus-visible {
   cursor: pointer;
 }
 .petit:hover { text-decoration-thickness: 4px; }
-
-/* Le livre « Le web » : on voit la structure de la page, partout.
-   :where() met ces règles au plus bas, pour que le contour du focus clavier passe devant. */
-:where([data-livre='web']) :where(h1, h2, h3, p, a, nav, button, img, section > div, footer > div) {
-  outline: 1.5px dashed currentColor;
-  outline-offset: 3px;
-}
-
-/* L'étiquette, posée au-dessus du coin droit. Elle sort du flux : rien ne bouge. */
-:where([data-livre='web']) :where(h1, h2, h3, p) { position: relative; }
-:where([data-livre='web']) :where(h1, h2, h3, p)::after {
-  position: absolute;
-  right: -5px;
-  bottom: calc(100% + 3px);
-  padding: 1px 7px;
-  font: 700 14px/1.4 var(--font-sans);
-  letter-spacing: 0;
-  color: var(--color-noir);
-  background: var(--color-or);
-  white-space: nowrap;
-}
-:where([data-livre='web']) h1::after { content: 'h1'; }
-:where([data-livre='web']) h2::after { content: 'h2'; }
-:where([data-livre='web']) h3::after { content: 'h3'; }
-:where([data-livre='web']) p::after { content: 'p'; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

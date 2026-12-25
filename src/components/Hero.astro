@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import photo from '../assets/photo.jpg';
 import { accueil } from '../data/livres';
 import Etagere from './Etagere.astro';
+import Web from './Web.astro';
 import Romans from './Romans.astro';
 import Jrpg from './Jrpg.astro';
 import Dessin from './Dessin.astro';
@@ -19,6 +20,7 @@ import Dessin from './Dessin.astro';
         Nicolas Cros,<br />développeur web
       </h1>
       <p id="phrase" aria-live="polite" data-accueil={accueil} class="min-h-[2.8em] max-w-[520px] text-2xl leading-[1.4] text-balance">{accueil}</p>
+      <Web />
       <Romans />
       <Jrpg />
       <Dessin />
@@ -58,7 +60,8 @@ import Dessin from './Dessin.astro';
       if (telephone.matches) requestAnimationFrame(() => haut.scrollIntoView());
 
       boutons.forEach((b) => b.setAttribute('aria-pressed', String(b === ouvert)));
-      phrase.textContent = ouvert?.dataset.phrase ?? phrase.dataset.accueil!;
+      // La phrase d'accueil ; le composant du livre ouvert la remplace juste après.
+      phrase.textContent = phrase.dataset.accueil!;
 
       // C'est cet attribut qui change les couleurs, dans refonte.css.
       if (ouvert) page.dataset.livre = ouvert.dataset.id;
@@ -67,7 +70,7 @@ import Dessin from './Dessin.astro';
       if (ouvert) vus.add(ouvert.dataset.id!);
       if (vus.size === boutons.length) valider('livres');
 
-      // Prévient les composants des livres (Romans.astro, Dessin.astro…), qui peuvent changer la phrase.
+      // Prévient les composants des livres (Web.astro, Romans.astro…), qui écrivent leur phrase.
       document.dispatchEvent(new CustomEvent('livre', { detail: ouvert?.dataset.id ?? null }));
     });
   });

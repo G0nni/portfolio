@@ -2,10 +2,13 @@
 import { Image } from 'astro:assets';
 import photo from '../assets/photo.jpg';
 
+// Sur l'accueil, les liens restent dans la page. Ailleurs (404, mentions légales),
+// Projets et Atelier ramènent à l'accueil ; Contact descend au bas de page, présent partout.
+const accueil = Astro.url.pathname === '/';
 const rubriques = [
-  { id: 'projets', nom: 'Projets' },
-  { id: 'atelier', nom: 'Atelier' },
-  { id: 'contact', nom: 'Contact' },
+  { href: accueil ? '#projets' : '/#projets', nom: 'Projets' },
+  { href: accueil ? '#atelier' : '/#atelier', nom: 'Atelier' },
+  { href: '#contact', nom: 'Contact' },
 ];
 ---
 
@@ -13,13 +16,13 @@ const rubriques = [
 <header class="sticky top-0 z-10 h-0">
   <div id="barre" class="barre absolute inset-x-0 top-0 text-creme">
     <div class="mx-auto flex h-17 max-w-[1360px] items-center justify-between gap-4 px-5 md:px-13">
-      <a href="#haut" class="flex items-center gap-3 py-2.5 font-bold whitespace-nowrap">
+      <a href={accueil ? '#haut' : '/'} class="flex items-center gap-3 py-2.5 font-bold whitespace-nowrap">
         <Image src={photo} alt="" width={72} height={72} loading="eager" class="photo size-9 rounded-full object-cover" />
         <span class="nom-court">Gonni</span>
         <span class="nom-long">Nicolas Cros</span>
       </a>
       <nav class="flex gap-4 text-lg font-medium md:gap-7 md:text-xl">
-        {rubriques.map((r) => <a href={`#${r.id}`} class="py-2.5">{r.nom}</a>)}
+        {rubriques.map((r) => <a href={r.href} class="py-2.5">{r.nom}</a>)}
       </nav>
     </div>
 
@@ -47,6 +50,7 @@ const rubriques = [
     // La rubrique en cours : la dernière dont le haut est passé sous la barre.
     let ici = '';
     liens.forEach((lien) => {
+      // Sur les autres pages, #projets et #atelier n'existent pas : section vaut null.
       const section = document.querySelector(lien.hash);
       if (section && section.getBoundingClientRect().top < 140) ici = lien.hash;
     });

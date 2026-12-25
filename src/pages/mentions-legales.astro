@@ -1,55 +1,55 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+import PiedDePage from '../components/PiedDePage.astro';
 
+// lien : un lien ajouté à la fin du texte. Ici, vers l'adresse mail du bas de page.
 const sections = [
   {
-    title: "Éditeur du site",
-    body: "Ce site est édité par Nicolas Cros, développeur web freelance en micro-entreprise, basé à Tournay (65190), Hautes-Pyrénées. SIRET : 10702085100013. Numéro de TVA intracommunautaire : FR34107020851. Pour toute question, voir la page Contact.",
+    titre: "Éditeur du site",
+    texte: "Ce site est édité par Nicolas Cros, développeur web freelance en micro-entreprise, basé à Tournay (65190), Hautes-Pyrénées. SIRET : 10702085100013. Numéro de TVA intracommunautaire : FR34107020851. Pour toute question, voir",
+    lien: { texte: "l'adresse mail en bas de page", href: '#contact' },
   },
   {
-    title: "Hébergement",
-    body: "Ce site est hébergé par Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne.",
+    titre: "Hébergement",
+    texte: "Ce site est hébergé par Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne.",
   },
   {
-    title: "Propriété intellectuelle",
-    body: "L'ensemble des contenus de ce site (textes, visuels, code) est la propriété de Nicolas Cros, sauf mention contraire. Toute reproduction sans autorisation préalable est interdite.",
+    titre: "Propriété intellectuelle",
+    texte: "L'ensemble des contenus de ce site (textes, visuels, code) est la propriété de Nicolas Cros, sauf mention contraire. Toute reproduction sans autorisation préalable est interdite.",
   },
   {
-    title: "Données personnelles",
-    body: "Ce site ne dépose pas de cookie de suivi et ne collecte aucune donnée personnelle, en dehors de celles que vous transmettez volontairement par email. Une future intégration de Google Search Console est possible : cet outil mesure la présence du site dans les résultats de recherche Google et ne collecte pas de données personnelles auprès des visiteurs du site.",
+    titre: "Données personnelles",
+    texte: "Ce site ne dépose pas de cookie de suivi et ne collecte aucune donnée personnelle, en dehors de celles que vous transmettez volontairement par email. Une future intégration de Google Search Console est possible : cet outil mesure la présence du site dans les résultats de recherche Google et ne collecte pas de données personnelles auprès des visiteurs du site.",
   },
 ];
 ---
 
-<Layout title="Mentions légales, Nicolas Cros" description="Mentions légales du site de Nicolas Cros, développeur web freelance.">
-  <Nav />
-
-  <main class="px-6 md:px-12 max-w-5xl mx-auto">
-
-    <section class="pt-16 pb-24 max-w-2xl">
-      <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-6 fade-up" style="animation-delay: 0s">Mentions légales</p>
-      <h1 class="font-serif text-4xl md:text-5xl font-semibold leading-tight text-stone-900 mb-8 fade-up" style="animation-delay: 0.1s">
-        Informations légales.
-      </h1>
-      <p class="text-lg text-stone-500 leading-relaxed fade-up" style="animation-delay: 0.22s">
-        Informations relatives à l'édition et à l'hébergement de ce site.
-      </p>
+<Base title="Mentions légales, Nicolas Cros" description="Mentions légales du site de Nicolas Cros, développeur web freelance.">
+  <Navbar />
+  <main>
+    <!-- Le même fond que le haut de l'accueil : la navbar flotte par-dessus. -->
+    <section class="bg-(--fond)">
+      <div class="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 pt-32 pb-18 md:px-13">
+        <p class="text-lg font-medium text-or">Mentions légales</p>
+        <h1 class="text-[clamp(42px,5.4vw,80px)] leading-none font-extrabold tracking-[-0.03em]">Informations légales.</h1>
+        <p class="max-w-[560px] text-2xl leading-[1.4] text-balance">Informations relatives à l'édition et à l'hébergement de ce site.</p>
+      </div>
     </section>
 
-    <section class="pb-24 max-w-2xl">
-      <div class="space-y-8 reveal">
-        {sections.map(section => (
-          <div class="border-t border-stone-200 pt-8">
-            <p class="text-xs font-medium uppercase tracking-widest text-stone-400 mb-3">{section.title}</p>
-            <p class="text-stone-600 text-sm leading-relaxed">{section.body}</p>
+    <section class="bg-noir">
+      <div class="mx-auto flex max-w-[1240px] flex-col gap-10 px-5 pt-18 pb-24 md:px-13">
+        {sections.map((s) => (
+          <div class="flex max-w-[720px] flex-col gap-3 border-t border-white/15 pt-8">
+            <h2 class="text-[26px] leading-[1.35] font-bold">{s.titre}</h2>
+            <p class="text-gris">
+              {s.texte}
+              {s.lien && <> <a href={s.lien.href} class="lien text-creme">{s.lien.texte}</a>.</>}
+            </p>
           </div>
         ))}
       </div>
     </section>
-
   </main>
-
-  <Footer />
-</Layout>
+  <PiedDePage />
+</Base>

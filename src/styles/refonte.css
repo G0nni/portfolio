@@ -22,6 +22,9 @@
 
 html { scroll-behavior: smooth; }
 
+/* Pour que la navbar ne cache pas le haut des rubriques. */
+#projets, #atelier, #contact { scroll-margin-top: 60px; }
+
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid currentColor;

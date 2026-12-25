@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+
+const rubriques = [
+  { id: 'projets', nom: 'Projets' },
+  { id: 'atelier', nom: 'Atelier' },
+  { id: 'contact', nom: 'Contact' },
+];
+---
+
+<!-- Haute de 0 : la barre flotte par-dessus le haut de page. -->
+<header class="sticky top-0 z-10 h-0">
+  <div id="barre" class="barre absolute inset-x-0 top-0 text-creme">
+    <div class="mx-auto flex h-17 max-w-[1360px] items-center justify-between gap-4 px-5 md:px-13">
+      <a href="#haut" class="flex items-center gap-3 py-2.5 font-bold whitespace-nowrap">
+        <Image src={photo} alt="" width={72} height={72} loading="eager" class="photo size-9 rounded-full object-cover" />
+        <span class="nom-court">Gonni</span>
+        <span class="nom-long">Nicolas Cros</span>
+      </a>
+      <nav class="flex gap-4 text-lg font-medium md:gap-7 md:text-xl">
+        {rubriques.map((r) => <a href={`#${r.id}`} class="py-2.5">{r.nom}</a>)}
+      </nav>
+    </div>
+
+    <!-- Les deux points avancent vers le carré doré en suivant le défilement. -->
+    <div class="piste" aria-hidden="true">
+      <span class="carre"></span>
+      <span class="point arriere"></span>
+      <span class="point avant"></span>
+    </div>
+  </div>
+</header>
+
+<script>
+  const barre = document.querySelector<HTMLElement>('#barre')!;
+  const liens = barre.querySelectorAll<HTMLAnchorElement>('nav a');
+  let attente = 0;
+
+  function suivre() {
+    attente = 0;
+    const page = document.documentElement;
+    const reste = page.scrollHeight - page.clientHeight;
+    // part : 0 tout en haut, 1 tout en bas.
+    const part = reste > 0 ? Math.min(Math.max(window.scrollY / reste, 0), 1) : 0;
+
+    // La rubrique en cours : la dernière dont le haut est passé sous la barre.
+    let ici = '';
+    liens.forEach((lien) => {
+      const section = document.querySelector(lien.hash);
+      if (section && section.getBoundingClientRect().top < 140) ici = lien.hash;
+    });
+    if (part > 0.99) ici = '#contact';
+
+    barre.toggleAttribute('data-descendu', part > 0.002);
+    barre.style.setProperty('--part', String(part));
+    liens.forEach((lien) => {
+      if (lien.hash === ici) lien.setAttribute('aria-current', 'location');
+      else lien.removeAttribute('aria-current');
+    });
+  }
+
+  // Un seul calcul par image affichée, même si le défilement envoie plein d'événements.
+  const demander = () => { if (!attente) attente = requestAnimationFrame(suivre); };
+  window.addEventListener('scroll', demander, { passive: true });
+  window.addEventListener('resize', demander);
+  suivre();
+</script>
+
+<style>
+  .barre { transition: background-color 0.3s; }
+  .barre[data-descendu] { background-color: var(--fond); }
+
+  /* En haut : « Gonni » seul. En descendant : la photo et « Nicolas Cros ». */
+  .photo, .nom-long { display: none; }
+  .barre[data-descendu] .nom-long { display: inline; }
+  .barre[data-descendu] .nom-court { display: none; }
+  @media (min-width: 768px) {
+    .barre[data-descendu] .photo { display: block; }
+  }
+
+  a { text-underline-offset: 5px; }
+  a:hover, a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  .piste {
+    position: absolute;
+    inset: auto 0 -8px;
+    height: 8px;
+    background: var(--clair);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .barre[data-descendu] .piste { opacity: 1; }
+
+  .carre, .point {
+    position: absolute;
+    top: -4px;
+    width: 16px;
+    height: 16px;
+  }
+  .carre { right: 10px; border-radius: 3px; background: #c8a24c; }
+  .point { border-radius: 50%; }
+  /* 72px : la place du carré et des deux points, pour qu'ils ne se chevauchent pas au bout. */
+  .arriere { left: calc(4px + (100% - 72px) * var(--part, 0)); background: #48b48f; }
+  .avant { left: calc(26px + (100% - 72px) * var(--part, 0)); background: #f2a0b0; }
+</style>

@@ -1,10 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 ---
 
 <Base title="Nicolas Cros, développeur web">
+  <Navbar />
   <main>
     <Hero />
+
+    {/* provisoire : sections vides pour tester la navbar, remplacées aux morceaux 4 à 7 */}
+    <section id="projets" class="min-h-svh"></section>
+    <section id="atelier" class="min-h-svh"></section>
+    <section id="contact" class="min-h-svh"></section>
   </main>
 </Base>

@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import capture from '../assets/tomelier-app.jpg';
+
+// La série d'exemple : il manque le tome 5.
+const avant = [1, 2, 3, 4];
+const apres = [6, 7];
+---
+
+<section id="projets" class="bg-noir text-creme">
+  <div class="mx-auto flex max-w-[1240px] flex-col gap-18 px-5 pt-26 pb-24 md:px-13">
+
+    <div class="flex flex-wrap items-center gap-x-20 gap-y-12">
+      <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-5.5">
+        <h2 class="font-titre text-[clamp(48px,6.4vw,84px)] leading-none font-semibold tracking-[-0.02em]">Tomelier</h2>
+        <p class="max-w-[520px] text-[26px] leading-[1.35] font-medium">Une app pour savoir quels tomes il te manque.</p>
+        <p class="max-w-[520px] text-gris">Tu scannes tes romans, ils se rangent par série. Je l'ai faite parce que je ne trouvais rien de bien pour les miens.</p>
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+          <a href="https://play.google.com/store/apps/details?id=com.tomelier.app" class="rounded-[10px] bg-dore px-6.5 py-3.5 font-bold text-noir">Voir sur Google Play</a>
+          <a href="https://tomelier.com" class="lien py-3 font-medium">tomelier.com</a>
+        </div>
+      </div>
+
+      <!-- Le cadre du téléphone -->
+      <div class="mx-auto flex-[0_1_300px] rounded-[40px] bg-[#3a3a3a] p-2.25">
+        <Image
+          src={capture}
+          alt="L'écran d'accueil de Tomelier, avec quatre séries de livres"
+          widths={[282, 564]}
+          sizes="282px"
+          class="w-full rounded-[32px]"
+        />
+      </div>
+    </div>
+
+    <div id="serie" class="flex flex-col gap-5">
+      <div class="grid grid-cols-7 gap-[clamp(6px,1.4vw,18px)]">
+        {avant.map((n) => <div class="tome plein">{n}</div>)}
+        <button type="button" class="tome tome5" aria-label="Tome 5" aria-pressed="false">5</button>
+        {apres.map((n) => <div class="tome plein">{n}</div>)}
+      </div>
+      <div class="flex min-h-16 items-center gap-4">
+        <svg class="sceau" aria-hidden="true" width="64" height="64" viewBox="0 0 64 64">
+          <path d="M59.5 32.0L62.5 37.4L57.8 41.4L58.8 47.5L53.1 49.7L51.9 55.7L45.8 55.8L42.6 61.1L36.8 59.1L32.0 63.0L27.2 59.1L21.4 61.1L18.3 55.8L12.1 55.7L10.9 49.7L5.2 47.5L6.2 41.4L1.5 37.4L4.5 32.0L1.5 26.6L6.2 22.6L5.2 16.5L10.9 14.3L12.1 8.3L18.2 8.2L21.4 2.9L27.2 4.9L32.0 1.0L36.8 4.9L42.6 2.9L45.7 8.2L51.9 8.3L53.1 14.3L58.8 16.5L57.8 22.6L62.5 26.6Z" fill="#d8b154" />
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#7a5c17" stroke-width="2" />
+          <path d="M24 23v18M30 23v18M36 23v18M41 24l5 17" stroke="#5e460f" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <p class="phrase-serie text-gris" aria-live="polite">Il manque le tome 5. Clique dessus pour le cocher.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import { valider } from '../scripts/quetes';
+
+  const serie = document.querySelector<HTMLElement>('#serie')!;
+  const tome = serie.querySelector<HTMLButtonElement>('.tome5')!;
+  const phrase = serie.querySelector<HTMLElement>('.phrase-serie')!;
+
+  // Un seul bouton qui change d'état : le focus clavier reste dessus.
+  tome.addEventListener('click', () => {
+    const trouve = tome.getAttribute('aria-pressed') !== 'true';
+    tome.setAttribute('aria-pressed', String(trouve));
+    serie.toggleAttribute('data-trouve', trouve); // montre le sceau, en CSS
+    phrase.textContent = trouve ? 'Série complète, édition scellée.' : 'Il manque le tome 5. Clique dessus pour le cocher.';
+    // La quête reste faite, même si on retire le tome ensuite.
+    valider('serie');
+  });
+</script>
+
+<style>
+  .tome {
+    aspect-ratio: 2 / 3;
+    display: flex;
+    align-items: flex-end;
+    padding: 8%;
+    border-radius: 3px;
+    font-family: var(--font-titre);
+    font-size: clamp(20px, 4.4vw, 56px);
+    line-height: 1;
+    font-weight: 600;
+  }
+
+  /* Un tome rangé : son ombre, sa pliure, et il se soulève au survol. */
+  .plein,
+  .tome5[aria-pressed='true'] {
+    color: var(--color-noir);
+    box-shadow: 5px 5px 0 -1px #b9b09b;
+    background-image: linear-gradient(90deg, transparent 7%, rgb(0 0 0 / 0.16) 7% 9%, transparent 9%);
+    transition: transform 0.2s ease-out;
+  }
+  .plein:hover,
+  .tome5[aria-pressed='true']:hover { transform: translateY(-8px); }
+  .plein { background-color: var(--color-creme); }
+
+  /* Le tome manquant : un contour en pointillé, de la même taille que les autres. */
+  .tome5 {
+    border: 2px dashed var(--color-dore);
+    color: var(--color-dore);
+    cursor: pointer;
+  }
+  /* Trouvé : il se pose. Le contour devient plein, de la même couleur, pour ne pas changer de taille. */
+  .tome5[aria-pressed='true'] {
+    border-style: solid;
+    background-color: var(--color-dore);
+    animation: pose 0.35s ease-out;
+  }
+
+  .sceau { display: none; flex: none; }
+  [data-trouve] .sceau {
+    display: block;
+    animation: pose 0.35s ease-out;
+  }
+
+  @keyframes pose {
+    from { transform: translateY(-50px); }
+  }
+</style>

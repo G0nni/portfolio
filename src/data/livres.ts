@@ -4,7 +4,7 @@
 export interface Livre {
   id: string;
   titre: string;
-  phrase: string; // remplace la phrase d'accueil quand le livre est ouvert
+  phrase?: string; // remplace la phrase d'accueil ; sans elle, c'est le composant du livre qui l'écrit
   couleur: string; // couleur du dos
   largeur: number; // part de la largeur de l'étagère
   hauteur: number; // en % de la hauteur de l'étagère
@@ -28,7 +28,6 @@ export const livres: Livre[] = [
   {
     id: 'romans',
     titre: 'Les romans',
-    phrase: "Je lis des romans et des mangas. J'ai commencé Tomelier pour ranger les miens.",
     couleur: '#26785f',
     largeur: 106,
     hauteur: 100,

@@ -3,9 +3,10 @@ import { Image } from 'astro:assets';
 import photo from '../assets/photo.jpg';
 import { accueil } from '../data/livres';
 import Etagere from './Etagere.astro';
+import Romans from './Romans.astro';
 ---
 
-<section id="haut" class="flex min-h-[max(640px,100svh)] flex-col overflow-hidden bg-(--fond) transition-colors duration-300">
+<section id="haut" class="flex min-h-[max(640px,100svh)] flex-col overflow-clip bg-(--fond) transition-colors duration-300">
   <div class="mx-auto flex w-full max-w-[1360px] flex-1 flex-wrap items-end gap-x-18 gap-y-6 px-5 pt-24 md:gap-y-10 md:px-13 md:pt-29">
 
     <div class="texte flex min-w-0 flex-[1.3_1_340px] flex-col gap-6 self-center md:pb-18">
@@ -14,6 +15,7 @@ import Etagere from './Etagere.astro';
         Nicolas Cros,<br />développeur web
       </h1>
       <p id="phrase" aria-live="polite" data-accueil={accueil} class="min-h-[2.8em] max-w-[520px] text-2xl leading-[1.4] text-balance">{accueil}</p>
+      <Romans />
       <a href="#projets" class="suite flex items-center gap-3 self-start py-2.5 font-medium">
         Voir ce que j'ai fait
         <svg class="fleche" aria-hidden="true" width="18" height="30" viewBox="0 0 18 30" fill="none" stroke="var(--color-or)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -52,6 +54,9 @@ import Etagere from './Etagere.astro';
       // C'est cet attribut qui change les couleurs, dans refonte.css.
       if (ouvert) page.dataset.livre = ouvert.dataset.id;
       else delete page.dataset.livre;
+
+      // Prévient les composants des livres (Romans.astro…), qui peuvent changer la phrase.
+      document.dispatchEvent(new CustomEvent('livre', { detail: ouvert?.dataset.id ?? null }));
     });
   });
 </script>
@@ -64,6 +69,9 @@ import Etagere from './Etagere.astro';
     :global(html[data-livre]) .invite { display: none; }
     :global(html[data-livre]) .texte { gap: 16px; }
   }
+
+  /* Le narrateur des romans parle avec une police de livre. */
+  :global(html[data-livre='romans']) #phrase { font-family: var(--font-titre); }
 
   /* Le navigateur ne doit pas faire défiler la page quand le texte change de hauteur. */
   #haut { overflow-anchor: none; }

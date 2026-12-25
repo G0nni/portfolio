@@ -1,0 +1,48 @@
+---
+// Les boutons du livre « Les romans », sous la phrase du haut de page.
+// Caché tant que le livre n'est pas ouvert (voir le <style>).
+---
+
+<div class="romans items-baseline gap-5.5">
+  <button type="button" class="tourner petit">Tourner la page</button>
+  <span class="folio font-titre">1 / 4</span>
+</div>
+
+<script>
+  import { maintenant, pagesDuNarrateur } from '../data/romans';
+
+  const phrase = document.querySelector<HTMLElement>('#phrase')!;
+  const bouton = document.querySelector<HTMLButtonElement>('.romans .tourner')!;
+  const folio = document.querySelector<HTMLElement>('.romans .folio')!;
+  const telephone = window.matchMedia('(max-width: 767px)');
+
+  let pages: string[] = [];
+  let feuillet = 0;
+
+  function afficher() {
+    // #phrase est en aria-live : les lecteurs d'écran annoncent la nouvelle page.
+    phrase.textContent = pages[feuillet];
+    folio.textContent = `${feuillet + 1} / ${pages.length}`;
+    bouton.textContent = feuillet < pages.length - 1 ? 'Tourner la page' : 'Relire';
+  }
+
+  // Hero.astro prévient quand un livre s'ouvre ou se ferme.
+  document.addEventListener('livre', (e) => {
+    if ((e as CustomEvent<string | null>).detail !== 'romans') return;
+    // L'heure est prise maintenant, à l'ouverture, et on repart de la page 1.
+    pages = pagesDuNarrateur({ ...maintenant(), telephone: telephone.matches });
+    feuillet = 0;
+    afficher();
+  });
+
+  bouton.addEventListener('click', () => {
+    feuillet = (feuillet + 1) % pages.length;
+    afficher();
+  });
+</script>
+
+<style>
+  /* display: none sort aussi les boutons de l'ordre de Tab. */
+  .romans { display: none; }
+  :global(html[data-livre='romans']) .romans { display: flex; }
+</style>

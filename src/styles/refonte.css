@@ -31,6 +31,17 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
+/* Les petits boutons soulignés sous la phrase du haut de page. */
+.petit {
+  padding: 10px 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+  cursor: pointer;
+}
+.petit:hover { text-decoration-thickness: 4px; }
+
 /* Le livre « Le web » : on voit la structure de la page, partout.
    :where() met ces règles au plus bas, pour que le contour du focus clavier passe devant. */
 :where([data-livre='web']) :where(h1, h2, h3, p, a, nav, button, img, section > div) {

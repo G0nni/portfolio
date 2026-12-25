@@ -32,6 +32,8 @@ const ogUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Nicolas Cros, développeur web. Des sites et des applis, près de Tarbes ou à distance." />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Le .ico pour les vieux navigateurs et les outils qui le cherchent, le .svg pour les autres. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Gabarito est préchargée : elle sert dès le haut de page. Fraunces arrive quand on en a besoin. -->
     <Font cssVariable="--font-gabarito" preload />

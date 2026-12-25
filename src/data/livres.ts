@@ -36,7 +36,6 @@ export const livres: Livre[] = [
   {
     id: 'jrpg',
     titre: 'Les JRPG',
-    phrase: "Parle-moi de n'importe quel JRPG de 80 heures.",
     couleur: '#7450aa',
     largeur: 78,
     hauteur: 78,

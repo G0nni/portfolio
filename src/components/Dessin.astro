@@ -18,6 +18,8 @@ const crayons = [
 </div>
 
 <script>
+  import { valider } from '../scripts/quetes';
+
   type Point = [number, number];
   interface Trait { couleur: string; points: Point[] }
 
@@ -112,6 +114,7 @@ const crayons = [
     if (!trait) return;
     finir(trait);
     trait = null;
+    valider('dessin');
   };
   document.addEventListener('pointerup', lever);
   document.addEventListener('pointercancel', lever);

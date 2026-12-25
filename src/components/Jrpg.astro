@@ -1,0 +1,82 @@
+---
+// Le temps de jeu et les quêtes du livre « Les JRPG », sous la phrase du haut de page.
+// L'avancement vient de src/scripts/quetes.ts.
+import { quetes } from '../scripts/quetes';
+---
+
+<div class="jrpg max-w-[460px]">
+  <div class="flex items-baseline justify-between gap-4 border-b-3 border-(--clair) pb-2.5">
+    <span>Temps de jeu</span>
+    <!-- role="timer" : les lecteurs d'écran ne l'annoncent pas à chaque seconde. -->
+    <span role="timer" class="chrono text-3xl leading-none font-bold tabular-nums">00:00:00</span>
+  </div>
+  <ul class="mt-3.5 grid gap-2">
+    {quetes.map((q) => (
+      <li class="flex items-center gap-3" data-quete={q.id}>
+        <span class="case" aria-hidden="true"></span>
+        <span>{q.nom}</span>
+        <span class="etat ml-auto font-bold"></span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import { quetes, estFaite, toutesFaites } from '../scripts/quetes';
+
+  const page = document.documentElement;
+  const phrase = document.querySelector<HTMLElement>('#phrase')!;
+  const chrono = document.querySelector<HTMLElement>('.jrpg .chrono')!;
+
+  // Le temps compte depuis l'arrivée sur la page, livre ouvert ou non.
+  const arrivee = Date.now();
+  let horloge = 0;
+
+  const deuxChiffres = (n: number) => String(n).padStart(2, '0');
+
+  function afficherTemps() {
+    const s = Math.floor((Date.now() - arrivee) / 1000);
+    chrono.textContent = `${deuxChiffres(Math.floor(s / 3600))}:${deuxChiffres(Math.floor(s / 60) % 60)}:${deuxChiffres(s % 60)}`;
+  }
+
+  function afficherQuetes() {
+    quetes.forEach(({ id }) => {
+      const ligne = document.querySelector<HTMLElement>(`.jrpg [data-quete="${id}"]`)!;
+      ligne.toggleAttribute('data-faite', estFaite(id));
+      ligne.querySelector('.etat')!.textContent = estFaite(id) ? 'Fait' : '';
+    });
+    // #phrase est en aria-live : la fin du jeu est annoncée.
+    if (page.dataset.livre === 'jrpg') {
+      phrase.textContent = toutesFaites()
+        ? 'Terminé à 100 %, et en moins de 80 heures. On peut parler JRPG.'
+        : "Parle-moi de n'importe quel JRPG de 80 heures. Ici, c'est un peu plus court.";
+    }
+  }
+
+  // Hero.astro prévient quand un livre s'ouvre ou se ferme : l'affichage ne tourne que livre ouvert.
+  document.addEventListener('livre', (e) => {
+    clearInterval(horloge);
+    if ((e as CustomEvent<string | null>).detail !== 'jrpg') return;
+    afficherTemps();
+    afficherQuetes();
+    horloge = window.setInterval(afficherTemps, 1000);
+  });
+
+  // Une quête validée ailleurs dans la page.
+  document.addEventListener('quete', afficherQuetes);
+</script>
+
+<style>
+  /* display: none : livre fermé, rien n'est lu ni atteint avec Tab. */
+  .jrpg { display: none; }
+  :global(html[data-livre='jrpg']) .jrpg { display: block; }
+
+  .case {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-or);
+    border-radius: 3px;
+  }
+  [data-faite] .case { background: var(--color-or); }
+</style>

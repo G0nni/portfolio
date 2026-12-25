@@ -4,6 +4,7 @@ import photo from '../assets/photo.jpg';
 import { accueil } from '../data/livres';
 import Etagere from './Etagere.astro';
 import Romans from './Romans.astro';
+import Jrpg from './Jrpg.astro';
 import Dessin from './Dessin.astro';
 ---
 
@@ -19,6 +20,7 @@ import Dessin from './Dessin.astro';
       </h1>
       <p id="phrase" aria-live="polite" data-accueil={accueil} class="min-h-[2.8em] max-w-[520px] text-2xl leading-[1.4] text-balance">{accueil}</p>
       <Romans />
+      <Jrpg />
       <Dessin />
       <a href="#projets" class="suite flex items-center gap-3 self-start py-2.5 font-medium">
         Voir ce que j'ai fait
@@ -37,11 +39,14 @@ import Dessin from './Dessin.astro';
 </section>
 
 <script>
+  import { valider } from '../scripts/quetes';
+
   const page = document.documentElement;
   const phrase = document.querySelector<HTMLElement>('#phrase')!;
   const boutons = document.querySelectorAll<HTMLButtonElement>('button.livre');
   const haut = document.querySelector<HTMLElement>('#haut')!;
   const telephone = window.matchMedia('(max-width: 767px)');
+  const vus = new Set<string>(); // les livres déjà ouverts, pour la quête
 
   boutons.forEach((bouton) => {
     bouton.addEventListener('click', () => {
@@ -58,6 +63,9 @@ import Dessin from './Dessin.astro';
       // C'est cet attribut qui change les couleurs, dans refonte.css.
       if (ouvert) page.dataset.livre = ouvert.dataset.id;
       else delete page.dataset.livre;
+
+      if (ouvert) vus.add(ouvert.dataset.id!);
+      if (vus.size === boutons.length) valider('livres');
 
       // Prévient les composants des livres (Romans.astro, Dessin.astro…), qui peuvent changer la phrase.
       document.dispatchEvent(new CustomEvent('livre', { detail: ouvert?.dataset.id ?? null }));

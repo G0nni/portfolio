@@ -1,6 +1,8 @@
 ---
 // L'atelier : le mod Donjon Mystère, et le plan où deux points marchent ensemble.
 // Le point crème qui attend est un bouton : le recruter valide la quête des JRPG.
+// Dessous, la Collection Paperasse : ses feuilles sont dans src/data/paperasse.ts.
+import { feuilles, collection } from '../data/paperasse';
 
 // Les salles et couloirs du plan, en unités du dessin (580 x 350).
 const salles = [
@@ -11,14 +13,17 @@ const salles = [
 ---
 
 <section id="atelier" class="bg-noir text-creme">
-  <div class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-20 gap-y-12 px-5 py-24 md:px-13">
+  <div class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-20 gap-y-12 px-5 pt-24 md:px-13">
 
     <div class="flex min-w-0 flex-[1_1_360px] flex-col gap-4.5">
       <h2 class="text-[clamp(36px,4.4vw,56px)] leading-none font-extrabold tracking-[-0.03em]">L'atelier</h2>
-      <p class="max-w-[480px] text-gris">Pour l'instant, il y a plus d'établi que d'objets finis.</p>
+      <p class="max-w-[480px] text-gris">Ce que je fabrique pour m'amuser.</p>
       <h3 class="mt-5.5 text-[32px] leading-[1.1] font-bold">Donjon Mystère à deux</h3>
       <p class="max-w-[480px]">Un mod pour explorer Pokémon Donjon Mystère Équipe de secours Rouge avec un pote. Le jeu d'origine, sur GBA, se joue seul. Ça tourne déjà, mais il faut encore bidouiller le réseau et lancer des lignes de commande.</p>
-      <p class="message mt-2 font-medium text-or" tabindex="-1" hidden></p>
+      <!-- Vide jusqu'au recrutement, il garde quand même sa place dans la colonne, comme dans la maquette. -->
+      <div>
+        <p class="message mt-2 font-medium text-or" tabindex="-1" hidden></p>
+      </div>
     </div>
 
     <div class="relative min-w-0 flex-[1.2_1_420px]">
@@ -35,6 +40,38 @@ const salles = [
       <button type="button" class="recrue" aria-label="Recruter le personnage qui attend dans la salle"><span></span></button>
     </div>
 
+  </div>
+
+  <!-- La Collection Paperasse. Sur téléphone, le texte passe au-dessus des feuilles (wrap-reverse). -->
+  <div class="mx-auto flex max-w-[1240px] flex-wrap-reverse items-center gap-x-18 gap-y-11 px-5 pt-22 pb-26 md:px-13">
+    <div class="flex min-w-0 flex-[1.9_1_480px] flex-wrap gap-6">
+      {feuilles.map((f) => (
+        <a href={f.lien} class="feuillet" style={`background-color: ${f.fond}; --penche: ${f.angle}deg`}>
+          <span class="font-bold">{f.nom}</span>
+          {f.chiffre ? (
+            <span>
+              <strong class="block text-[38px] leading-[1.1] font-extrabold tabular-nums">{f.chiffre}</strong>
+              <span class="mt-1.5 block text-[17px] leading-[1.35]">{f.texte.join(' ')}</span>
+            </span>
+          ) : (
+            <span class="text-[17px] leading-[1.35]">
+              {f.texte.map((ligne, i) => <>{i > 0 && <br />}{ligne}</>)}
+            </span>
+          )}
+          {f.tampon && (
+            <svg aria-hidden="true" width="50" height="50" viewBox="0 0 50 50" class="block self-end">
+              <circle cx="25" cy="25" r="21" fill="#9e2a24" stroke="#9e2a24" stroke-width="5" stroke-dasharray="6 4" stroke-linecap="round" />
+              <path d="M16 26l6 6 12-14" fill="none" stroke="#f6e3d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          )}
+        </a>
+      ))}
+    </div>
+    <div class="flex min-w-0 flex-[1_1_280px] flex-col items-start gap-4">
+      <h3 class="text-[32px] leading-[1.1] font-bold">Collection Paperasse</h3>
+      <p class="max-w-[440px]">Trois petits sites qui ne servent à rien, mais qui marchent. Sans compte et sans pub.</p>
+      <a href={collection} class="lien py-2 font-bold">Voir la collection</a>
+    </div>
   </div>
 </section>
 
@@ -85,6 +122,25 @@ const salles = [
     outline: 3px solid var(--color-or);
     outline-offset: 4px;
   }
+
+  /* Une feuille de la collection : un peu de travers, elle se redresse au survol et au focus. */
+  .feuillet {
+    flex: 1 1 200px;
+    min-width: 0;
+    min-height: min(230px, 42vw);
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    color: var(--color-noir);
+    transform: rotate(var(--penche));
+    transition: transform 0.2s ease-out;
+  }
+  .feuillet:hover,
+  .feuillet:focus-visible { transform: translateY(-6px); }
+  /* Le contour du focus prendrait la couleur du texte, invisible sur le fond noir. */
+  .feuillet:focus-visible { outline-color: var(--color-creme); }
 
   .message:not([hidden]) { animation: apparait 0.35s ease-out; }
   .message:focus { outline: none; } /* le focus est là pour la suite au clavier, pas pour être vu */

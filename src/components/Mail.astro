@@ -1,0 +1,28 @@
+---
+// Un lien mail protégé des robots, comme EmailLink.astro : l'adresse n'est jamais écrite
+// en entier dans le HTML. Le script la recolle une fois la page chargée.
+interface Props {
+  user: string;
+  domain: string;
+  class?: string;
+}
+
+const { user, domain, class: classe } = Astro.props;
+---
+
+<a class={classe} data-email-user={user} data-email-domain={domain} href="#" rel="nofollow">
+  <span data-email-text>Afficher l'adresse</span>
+</a>
+<noscript>
+  <span class="block">Active JavaScript pour afficher l'adresse, ou passe par LinkedIn juste en dessous.</span>
+</noscript>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-email-user]').forEach((lien) => {
+    const { emailUser, emailDomain } = lien.dataset;
+    if (!emailUser || !emailDomain) return;
+    const adresse = `${emailUser}@${emailDomain}`;
+    lien.href = `mailto:${adresse}`;
+    lien.querySelector('[data-email-text]')!.textContent = adresse;
+  });
+</script>

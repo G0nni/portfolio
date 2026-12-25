@@ -55,7 +55,7 @@ button:focus-visible {
 
 /* Le livre « Le web » : on voit la structure de la page, partout.
    :where() met ces règles au plus bas, pour que le contour du focus clavier passe devant. */
-:where([data-livre='web']) :where(h1, h2, h3, p, a, nav, button, img, section > div) {
+:where([data-livre='web']) :where(h1, h2, h3, p, a, nav, button, img, section > div, footer > div) {
   outline: 1.5px dashed currentColor;
   outline-offset: 3px;
 }

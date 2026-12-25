@@ -1,0 +1,23 @@
+---
+// « Fait pour les autres ». Les projets sont dans src/data/projets.ts.
+import { projets } from '../data/projets';
+import CarteProjet from './CarteProjet.astro';
+
+// Par deux ; s'il en reste un seul à la fin, il prend toute la largeur.
+const impair = projets.length % 2 === 1;
+const parDeux = impair ? projets.slice(0, -1) : projets;
+const dernier = impair ? projets.at(-1) : undefined;
+---
+
+<!-- Le fond suit le livre ouvert, avec --pale. -->
+<section class="bg-(--pale) text-encre transition-colors duration-[350ms]">
+  <div class="mx-auto flex max-w-[1240px] flex-col gap-14 px-5 py-24 md:px-13">
+    <h2 class="text-[clamp(36px,4.4vw,56px)] leading-none font-extrabold tracking-[-0.03em]">Fait pour les autres</h2>
+    {parDeux.length > 0 && (
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-x-10 gap-y-14">
+        {parDeux.map((projet) => <CarteProjet projet={projet} />)}
+      </div>
+    )}
+    {dernier && <CarteProjet projet={dernier} seul />}
+  </div>
+</section>

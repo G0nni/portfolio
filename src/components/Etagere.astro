@@ -1,0 +1,112 @@
+---
+import { livres } from '../data/livres';
+
+// Entre les vrais livres, trois livres sans titre pour que ça ressemble à une étagère.
+const [web, romans, jrpg, dessin] = livres;
+const rangee = [
+  { couleur: '#3b2a22', largeur: 30, hauteur: 70 },
+  web,
+  romans,
+  { couleur: '#8c7a55', largeur: 36, hauteur: 82 },
+  jrpg,
+  dessin,
+  { couleur: '#2f4858', largeur: 34, hauteur: 74, penche: true },
+];
+---
+
+<div class="rayon">
+  {rangee.map((l, i) => {
+    const style = `flex-grow: ${l.largeur}; height: ${l.hauteur}%; background-color: ${l.couleur}; animation-delay: ${i * 70}ms`;
+
+    return 'id' in l ? (
+      <button type="button" class="livre" data-id={l.id} data-phrase={l.phrase} aria-pressed="false" style={style}>
+        <span class="trait" />
+        <span class="titre">{l.titre}</span>
+        <span class="trait" />
+        <svg class="hidden shrink-0 md:block" aria-hidden="true" width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d={l.icone} />
+        </svg>
+        <span class="trait" />
+      </button>
+    ) : (
+      <div class:list={['livre', { penche: 'penche' in l }]} aria-hidden="true" style={style}>
+        <span class="trait" /><span class="trait" /><span class="trait" />
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .rayon {
+    --h: 236px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: var(--h);
+    margin-bottom: -40px; /* le bas des livres passe sous le bord de la section */
+  }
+
+  .livre {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 0 56px;
+    border-radius: 4px 4px 0 0;
+    color: white;
+    /* la pliure, le long du bord gauche */
+    background-image: linear-gradient(90deg, rgb(0 0 0 / 0.2) 7px, transparent 7px);
+    transition: transform 0.25s ease-out;
+    animation: monte 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+
+  /* les pages qui dépassent en haut */
+  .livre::before {
+    content: '';
+    position: absolute;
+    inset: auto 5px 100% 7px;
+    height: 9px;
+    margin-bottom: -1px;
+    border-radius: 2px 2px 0 0;
+    background: var(--color-creme);
+  }
+
+  button.livre { cursor: pointer; }
+  button.livre:hover { filter: brightness(1.14); }
+  button.livre[aria-pressed='true'] { transform: translateY(-24px); }
+
+  .titre {
+    flex: 1;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    font-size: clamp(18px, 2.4vw, 31px);
+    font-weight: 700;
+  }
+
+  .trait {
+    flex: none;
+    width: 100%;
+    height: 4px;
+    background: rgb(0 0 0 / 0.24);
+  }
+
+  /* Penché de 8 degrés, il lui faut 10 % de la hauteur d'étagère
+     pour que son coin touche juste le livre d'à côté. */
+  .penche {
+    transform: rotate(-8deg);
+    transform-origin: 0 100%;
+    margin: 0 6px 0 calc(var(--h) * 0.103 - 3px);
+  }
+
+  @media (min-width: 768px) {
+    .rayon { --h: 430px; }
+  }
+
+  @keyframes monte {
+    from { translate: 0 120px; }
+  }
+</style>

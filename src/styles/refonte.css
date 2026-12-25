@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Gabarito', system-ui, sans-serif;
+  --font-titre: 'Fraunces', Georgia, serif;
+
+  --color-noir: #121212;
+  --color-creme: #f4efe4;
+  --color-or: #e0bc63;
+}
+
+/* Les couleurs de la page. Le script de l'étagère écrit le livre ouvert
+   sur <html data-livre="...">, et tout ce qui utilise ces variables suit. */
+:root {
+  --fond: #64192b;
+  --clair: #8a2e43;
+  --pale: #efd8d4;
+}
+[data-livre='romans'] { --fond: #0f4a3c; --clair: #1d6654; --pale: #d2e3da; }
+[data-livre='jrpg']   { --fond: #35204f; --clair: #523673; --pale: #e0d8ec; }
+[data-livre='dessin'] { --fond: #5e2e12; --clair: #83451f; --pale: #f2ddc8; }
+
+html { scroll-behavior: smooth; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

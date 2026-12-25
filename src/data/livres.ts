@@ -45,7 +45,6 @@ export const livres: Livre[] = [
   {
     id: 'dessin',
     titre: 'Le dessin',
-    phrase: 'Je dessine autant que je code.',
     couleur: '#a3501a',
     largeur: 94,
     hauteur: 92,

@@ -1,0 +1,170 @@
+---
+// Les crayons du livre « Le dessin », sous la phrase du haut de page.
+// On dessine sur la toile <canvas id="toile"> posée dans Hero.astro.
+
+const crayons = [
+  { nom: 'crème', couleur: '#f4efe4' },
+  { nom: 'rose', couleur: '#f2a0b0' },
+  { nom: 'vert', couleur: '#48b48f' },
+  { nom: 'or', couleur: '#e0bc63' },
+];
+---
+
+<div class="crayons flex-wrap items-center gap-3">
+  {crayons.map((c, i) => (
+    <button type="button" class="crayon" aria-label={`Crayon ${c.nom}`} aria-pressed={String(i === 0)} data-couleur={c.couleur} style={`background-color: ${c.couleur}`} />
+  ))}
+  <button type="button" class="effacer petit">Tout effacer</button>
+</div>
+
+<script>
+  type Point = [number, number];
+  interface Trait { couleur: string; points: Point[] }
+
+  const page = document.documentElement;
+  const haut = document.querySelector<HTMLElement>('#haut')!;
+  const toile = document.querySelector<HTMLCanvasElement>('#toile')!;
+  const pinceau = toile.getContext('2d')!;
+  const phrase = document.querySelector<HTMLElement>('#phrase')!;
+  const crayons = document.querySelectorAll<HTMLButtonElement>('.crayon');
+  const telephone = window.matchMedia('(max-width: 767px)');
+
+  // Tous les traits restent en mémoire, pour pouvoir tout redessiner si la taille change.
+  const traits: Trait[] = [];
+  let trait: Trait | null = null; // celui qu'on est en train de tracer
+  let couleur = crayons[0].dataset.couleur!;
+
+  const ouvert = () => page.dataset.livre === 'dessin';
+  const milieu = (a: Point, b: Point): Point => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+
+  // Donne à la toile la taille de l'écran (nette sur écran haute densité), ce qui l'efface, puis redessine tout.
+  function preparer() {
+    const densite = Math.min(window.devicePixelRatio || 1, 2);
+    toile.width = Math.round(toile.offsetWidth * densite);
+    toile.height = Math.round(toile.offsetHeight * densite);
+    pinceau.setTransform(densite, 0, 0, densite, 0, 0);
+    pinceau.lineCap = pinceau.lineJoin = 'round';
+    pinceau.lineWidth = 6;
+    traits.forEach(toutTracer);
+  }
+
+  // Un trait entier : des courbes qui passent par le milieu de chaque paire de points, pour lisser.
+  function toutTracer({ couleur, points }: Trait) {
+    pinceau.strokeStyle = couleur;
+    pinceau.beginPath();
+    pinceau.moveTo(...points[0]);
+    for (let i = 1; i < points.length; i++) pinceau.quadraticCurveTo(...points[i - 1], ...milieu(points[i - 1], points[i]));
+    pinceau.lineTo(...points[points.length - 1]);
+    pinceau.stroke();
+  }
+
+  // Seulement le dernier bout, à chaque mouvement : le même dessin que toutTracer, morceau par morceau.
+  function tracerLeBout({ couleur, points: p }: Trait) {
+    const n = p.length;
+    pinceau.strokeStyle = couleur;
+    pinceau.beginPath();
+    if (n === 1) {
+      pinceau.moveTo(...p[0]);
+      pinceau.lineTo(...p[0]); // un simple point
+    } else {
+      pinceau.moveTo(...(n === 2 ? p[0] : milieu(p[n - 3], p[n - 2])));
+      pinceau.quadraticCurveTo(...p[n - 2], ...milieu(p[n - 2], p[n - 1]));
+    }
+    pinceau.stroke();
+  }
+
+  // En levant le crayon : le petit reste entre le dernier milieu et le dernier point.
+  function finir({ couleur, points: p }: Trait) {
+    const n = p.length;
+    if (n < 2) return;
+    pinceau.strokeStyle = couleur;
+    pinceau.beginPath();
+    pinceau.moveTo(...milieu(p[n - 2], p[n - 1]));
+    pinceau.lineTo(...p[n - 1]);
+    pinceau.stroke();
+  }
+
+  function point(e: PointerEvent): Point {
+    const cadre = toile.getBoundingClientRect();
+    return [e.clientX - cadre.left, e.clientY - cadre.top];
+  }
+
+  haut.addEventListener('pointerdown', (e) => {
+    if (!ouvert() || e.button !== 0) return;
+    const cible = e.target as Element;
+    // Pas depuis un lien, un bouton ou un livre : ceux-là gardent leur clic.
+    if (cible.closest('a, button, .livre')) return;
+    // Au doigt, seulement sur la zone du texte : ailleurs, la page doit encore défiler.
+    if (e.pointerType === 'touch' && !cible.closest('.texte')) return;
+    e.preventDefault(); // pas de sélection de texte
+    trait = { couleur, points: [point(e)] };
+    traits.push(trait);
+    tracerLeBout(trait);
+  });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!trait) return;
+    trait.points.push(point(e));
+    tracerLeBout(trait);
+  });
+
+  const lever = () => {
+    if (!trait) return;
+    finir(trait);
+    trait = null;
+  };
+  document.addEventListener('pointerup', lever);
+  document.addEventListener('pointercancel', lever);
+
+  // Redessine tout seulement quand la taille de la toile change.
+  new ResizeObserver(preparer).observe(toile);
+
+  crayons.forEach((crayon) => {
+    crayon.addEventListener('click', () => {
+      couleur = crayon.dataset.couleur!;
+      crayons.forEach((c) => c.setAttribute('aria-pressed', String(c === crayon)));
+    });
+  });
+
+  document.querySelector('.effacer')!.addEventListener('click', () => {
+    traits.length = 0;
+    preparer();
+  });
+
+  // Hero.astro prévient quand un livre s'ouvre : la phrase dépend de l'écran.
+  document.addEventListener('livre', (e) => {
+    if ((e as CustomEvent<string | null>).detail !== 'dessin') return;
+    phrase.textContent = telephone.matches
+      ? 'Je dessine autant que je code. À toi, ici, avec le doigt.'
+      : 'Je dessine autant que je code. À toi, tout le fond est une feuille.';
+  });
+</script>
+
+<style>
+  /* display: none sort aussi les crayons de l'ordre de Tab. */
+  .crayons { display: none; }
+  :global(html[data-livre='dessin']) .crayons { display: flex; }
+
+  /* Le dessin se montre et la page devient une feuille seulement quand le livre est ouvert. */
+  :global(html[data-livre='dessin'] #toile) { opacity: 1; }
+  :global(html[data-livre='dessin'] #haut) {
+    cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* Au doigt, la zone du texte dessine au lieu de faire défiler. */
+  :global(html[data-livre='dessin'] .texte) { touch-action: none; }
+
+  .crayon {
+    width: 44px;
+    height: 44px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    background-clip: padding-box;
+    cursor: pointer;
+  }
+  .crayon[aria-pressed='true'] {
+    border-color: var(--color-creme);
+    transform: scale(1.12);
+  }
+</style>

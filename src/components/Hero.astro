@@ -4,9 +4,12 @@ import photo from '../assets/photo.jpg';
 import { accueil } from '../data/livres';
 import Etagere from './Etagere.astro';
 import Romans from './Romans.astro';
+import Dessin from './Dessin.astro';
 ---
 
-<section id="haut" class="flex min-h-[max(640px,100svh)] flex-col overflow-clip bg-(--fond) transition-colors duration-300">
+<section id="haut" class="relative flex min-h-[max(640px,100svh)] flex-col overflow-clip bg-(--fond) transition-colors duration-300">
+  <!-- La feuille du livre « Le dessin » (Dessin.astro). Les clics passent au travers. -->
+  <canvas id="toile" aria-hidden="true" class="pointer-events-none absolute inset-0 z-2 size-full opacity-0"></canvas>
   <div class="mx-auto flex w-full max-w-[1360px] flex-1 flex-wrap items-end gap-x-18 gap-y-6 px-5 pt-24 md:gap-y-10 md:px-13 md:pt-29">
 
     <div class="texte flex min-w-0 flex-[1.3_1_340px] flex-col gap-6 self-center md:pb-18">
@@ -16,6 +19,7 @@ import Romans from './Romans.astro';
       </h1>
       <p id="phrase" aria-live="polite" data-accueil={accueil} class="min-h-[2.8em] max-w-[520px] text-2xl leading-[1.4] text-balance">{accueil}</p>
       <Romans />
+      <Dessin />
       <a href="#projets" class="suite flex items-center gap-3 self-start py-2.5 font-medium">
         Voir ce que j'ai fait
         <svg class="fleche" aria-hidden="true" width="18" height="30" viewBox="0 0 18 30" fill="none" stroke="var(--color-or)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -55,7 +59,7 @@ import Romans from './Romans.astro';
       if (ouvert) page.dataset.livre = ouvert.dataset.id;
       else delete page.dataset.livre;
 
-      // Prévient les composants des livres (Romans.astro…), qui peuvent changer la phrase.
+      // Prévient les composants des livres (Romans.astro, Dessin.astro…), qui peuvent changer la phrase.
       document.dispatchEvent(new CustomEvent('livre', { detail: ouvert?.dataset.id ?? null }));
     });
   });

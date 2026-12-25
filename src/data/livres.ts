@@ -4,13 +4,14 @@
 export interface Livre {
   id: string;
   titre: string;
-  phrase: string;
+  phrase: string; // remplace la phrase d'accueil quand le livre est ouvert
   couleur: string; // couleur du dos
   largeur: number; // part de la largeur de l'étagère
   hauteur: number; // en % de la hauteur de l'étagère
   icone: string; // tracé SVG, dans un cadre de 26 x 24
 }
 
+// La phrase du haut de page quand aucun livre n'est ouvert.
 export const accueil =
   "Je fais des sites et des applis, près de Tarbes ou à distance. En ce moment, surtout Tomelier.";
 
@@ -18,7 +19,7 @@ export const livres: Livre[] = [
   {
     id: 'web',
     titre: 'Le web',
-    phrase: accueil,
+    phrase: "Voilà ce qu'il y a sous cette page. Tu peux descendre, c'est ouvert jusqu'en bas.",
     couleur: '#a8324b',
     largeur: 88,
     hauteur: 86,

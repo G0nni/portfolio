@@ -8,8 +8,12 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://nicolas-cros.fr',
   integrations: [sitemap()],
+  // Les anciennes pages renvoient vers la bonne partie de l'accueil.
   redirects: {
-    '/histoire': '/a-propos',
+    '/projets': '/#projets',
+    '/a-propos': '/',
+    '/histoire': '/',
+    '/contact': '/#contact',
   },
   vite: {
     plugins: [tailwindcss()]

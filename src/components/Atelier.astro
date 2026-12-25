@@ -1,0 +1,136 @@
+---
+// L'atelier : le mod Donjon Mystère, et le plan où deux points marchent ensemble.
+// Le point crème qui attend est un bouton : le recruter valide la quête des JRPG.
+
+// Les salles et couloirs du plan, en unités du dessin (580 x 350).
+const salles = [
+  [20, 30, 150, 110], [250, 20, 130, 90], [420, 90, 140, 150], [60, 220, 170, 110], [280, 240, 90, 90],
+  [150, 70, 120, 24], [360, 52, 24, 24], [376, 52, 24, 130], [376, 158, 60, 24], [100, 130, 24, 100],
+  [210, 268, 90, 24], [350, 290, 130, 24], [460, 220, 24, 94],
+];
+---
+
+<section id="atelier" class="bg-noir text-creme">
+  <div class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-20 gap-y-12 px-5 py-24 md:px-13">
+
+    <div class="flex min-w-0 flex-[1_1_360px] flex-col gap-4.5">
+      <h2 class="text-[clamp(36px,4.4vw,56px)] leading-none font-extrabold tracking-[-0.03em]">L'atelier</h2>
+      <p class="max-w-[480px] text-gris">Pour l'instant, il y a plus d'établi que d'objets finis.</p>
+      <h3 class="mt-5.5 text-[32px] leading-[1.1] font-bold">Donjon Mystère à deux</h3>
+      <p class="max-w-[480px]">Un mod pour explorer Pokémon Donjon Mystère Équipe de secours Rouge avec un pote. Le jeu d'origine, sur GBA, se joue seul. Ça tourne déjà, mais il faut encore bidouiller le réseau et lancer des lignes de commande.</p>
+      <p class="message mt-2 font-medium text-or" tabindex="-1" hidden></p>
+    </div>
+
+    <div class="relative min-w-0 flex-[1.2_1_420px]">
+      <svg role="img" aria-label="Plan de donjon où deux points avancent ensemble" viewBox="0 0 580 350" class="block h-auto w-full">
+        <g fill="#33302a">
+          {salles.map(([x, y, l, h]) => <rect x={x} y={y} width={l} height={h} rx="6" />)}
+        </g>
+        <rect x="516" y="190" width="24" height="24" rx="3" fill="#c8a24c" />
+        <!-- Les trois points partent du même endroit et marchent en file, à 0,7 s d'écart. -->
+        <circle class="pion trois" cx="70" cy="82" r="11" fill="#f4efe4" />
+        <circle class="pion un" cx="70" cy="82" r="11" fill="#e0566f" />
+        <circle class="pion deux" cx="70" cy="82" r="11" fill="#48b48f" />
+      </svg>
+      <button type="button" class="recrue" aria-label="Recruter le personnage qui attend dans la salle"><span></span></button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import { valider } from '../scripts/quetes';
+
+  const atelier = document.querySelector<HTMLElement>('#atelier')!;
+  const bouton = atelier.querySelector<HTMLButtonElement>('.recrue')!;
+  const message = atelier.querySelector<HTMLElement>('.message')!;
+
+  bouton.addEventListener('click', () => {
+    atelier.toggleAttribute('data-recrue', true); // montre le troisième point, en CSS
+    message.textContent = "Il rejoint l'équipe !";
+    message.hidden = false;
+    // Le bouton va disparaître : le focus passe au message, qui est ainsi lu une fois.
+    message.focus();
+    bouton.remove();
+    valider('recrue');
+  });
+</script>
+
+<style>
+  .pion { animation: marche 14s steps(1) infinite; }
+  .deux { animation-delay: -13.3s; }
+  .trois { animation-delay: -12.6s; opacity: 0; }
+  [data-recrue] .trois { opacity: 1; }
+
+  /* Le point qui attend, posé dans la salle du bas, au bon endroit du plan. */
+  .recrue {
+    position: absolute;
+    left: 25%;
+    top: 78.6%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    cursor: pointer;
+  }
+  .recrue span {
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--color-creme);
+    animation: coucou 2.4s ease-in-out infinite;
+  }
+  .recrue:hover span {
+    outline: 3px solid var(--color-or);
+    outline-offset: 4px;
+  }
+
+  .message:not([hidden]) { animation: apparait 0.35s ease-out; }
+  .message:focus { outline: none; } /* le focus est là pour la suite au clavier, pas pour être vu */
+
+  @keyframes marche {
+    0.0% { transform: translate(0px, 0px); }
+    3.6% { transform: translate(27px, 0px); }
+    7.1% { transform: translate(55px, 0px); }
+    10.7% { transform: translate(82px, 0px); }
+    14.3% { transform: translate(110px, 0px); }
+    17.9% { transform: translate(137px, 0px); }
+    21.4% { transform: translate(165px, 0px); }
+    25.0% { transform: translate(192px, 0px); }
+    28.6% { transform: translate(192px, -18px); }
+    32.1% { transform: translate(217px, -18px); }
+    35.7% { transform: translate(242px, -18px); }
+    39.3% { transform: translate(268px, -18px); }
+    42.9% { transform: translate(293px, -18px); }
+    46.4% { transform: translate(318px, -18px); }
+    50.0% { transform: translate(318px, 8px); }
+    53.6% { transform: translate(318px, 35px); }
+    57.1% { transform: translate(318px, 62px); }
+    60.7% { transform: translate(318px, 88px); }
+    64.3% { transform: translate(344px, 88px); }
+    67.9% { transform: translate(370px, 88px); }
+    71.4% { transform: translate(370px, 120px); }
+    75.0% { transform: translate(399px, 120px); }
+    78.6% { transform: translate(429px, 120px); }
+    82.1% { transform: translate(458px, 120px); }
+  }
+
+  @keyframes coucou {
+    0%, 50%, 100% { transform: none; }
+    60% { transform: translateY(-12px); }
+    70% { transform: none; }
+    80% { transform: translateY(-7px); }
+    90% { transform: none; }
+  }
+
+  @keyframes apparait {
+    from { opacity: 0; translate: 14px 0; }
+  }
+
+  /* Sans animation, les points restent côte à côte dans la première salle. */
+  @media (prefers-reduced-motion: reduce) {
+    .deux { transform: translate(30px, 0); }
+    .trois { transform: translate(60px, 0); }
+  }
+</style>

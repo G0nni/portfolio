@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Gabarito', system-ui, sans-serif;
-  --font-titre: 'Fraunces', Georgia, serif;
+  /* Les deux variables viennent du composant <Font /> de Base.astro (voir astro.config.mjs). */
+  --font-sans: var(--font-gabarito);
+  --font-titre: var(--font-fraunces);
 
   --color-noir: #121212;
   --color-creme: #f4efe4;

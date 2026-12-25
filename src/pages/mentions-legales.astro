@@ -30,7 +30,7 @@ const sections = [
   <main>
     <!-- Le même fond que le haut de l'accueil : la navbar flotte par-dessus. -->
     <section class="bg-(--fond)">
-      <div class="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 pt-32 pb-18 md:px-13">
+      <div class="mx-auto flex max-w-[1240px] flex-col gap-6 px-marge pt-32 pb-18">
         <p class="text-lg font-medium text-or">Mentions légales</p>
         <h1 class="text-[clamp(42px,5.4vw,80px)] leading-none font-extrabold tracking-[-0.03em]">Informations légales.</h1>
         <p class="max-w-[560px] text-2xl leading-[1.4] text-balance">Informations relatives à l'édition et à l'hébergement de ce site.</p>
@@ -38,7 +38,7 @@ const sections = [
     </section>
 
     <section class="bg-noir">
-      <div class="mx-auto flex max-w-[1240px] flex-col gap-10 px-5 pt-18 pb-24 md:px-13">
+      <div class="mx-auto flex max-w-[1240px] flex-col gap-10 px-marge pt-18 pb-24">
         {sections.map((s) => (
           <div class="flex max-w-[720px] flex-col gap-3 border-t border-white/15 pt-8">
             <h2 class="text-[26px] leading-[1.35] font-bold">{s.titre}</h2>

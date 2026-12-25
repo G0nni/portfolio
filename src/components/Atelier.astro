@@ -13,7 +13,7 @@ const salles = [
 ---
 
 <section id="atelier" class="bg-noir text-creme">
-  <div class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-20 gap-y-12 px-5 pt-24 md:px-13">
+  <div class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-20 gap-y-12 px-marge pt-24">
 
     <div class="flex min-w-0 flex-[1_1_360px] flex-col gap-4.5">
       <h2 class="text-[clamp(36px,4.4vw,56px)] leading-none font-extrabold tracking-[-0.03em]">L'atelier</h2>
@@ -43,7 +43,7 @@ const salles = [
   </div>
 
   <!-- La Collection Paperasse. Sur téléphone, le texte passe au-dessus des feuilles (wrap-reverse). -->
-  <div class="mx-auto flex max-w-[1240px] flex-wrap-reverse items-center gap-x-18 gap-y-11 px-5 pt-22 pb-26 md:px-13">
+  <div class="mx-auto flex max-w-[1240px] flex-wrap-reverse items-center gap-x-18 gap-y-11 px-marge pt-22 pb-26">
     <div class="flex min-w-0 flex-[1.9_1_480px] flex-wrap gap-6">
       {feuilles.map((f) => (
         <a href={f.lien} class="feuillet" style={`background-color: ${f.fond}; --penche: ${f.angle}deg`}>

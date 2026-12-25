@@ -12,7 +12,7 @@ import Dessin from './Dessin.astro';
 <section id="haut" class="relative flex min-h-[max(640px,100svh)] flex-col overflow-clip bg-(--fond) transition-colors duration-300">
   <!-- La feuille du livre « Le dessin » (Dessin.astro). Les clics passent au travers. -->
   <canvas id="toile" aria-hidden="true" class="pointer-events-none absolute inset-0 z-2 size-full opacity-0"></canvas>
-  <div class="mx-auto flex w-full max-w-[1360px] flex-1 flex-wrap items-end gap-x-18 gap-y-6 px-5 pt-24 md:gap-y-10 md:px-13 md:pt-29">
+  <div class="mx-auto flex w-full max-w-[1360px] flex-1 flex-wrap items-end gap-x-18 gap-y-6 px-marge pt-24 md:gap-y-10 md:pt-29">
 
     <div class="texte flex min-w-0 flex-[1.3_1_340px] flex-col gap-6 self-center md:pb-18">
       <Image src={photo} alt="Nicolas Cros, souriant" width={208} height={208} loading="eager" class="portrait size-26 rounded-full object-cover" />

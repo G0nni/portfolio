@@ -5,6 +5,10 @@
   --font-sans: var(--font-gabarito);
   --font-titre: var(--font-fraunces);
 
+  /* La marge sur les côtés de chaque section : 20px sur téléphone, 52px sur grand écran,
+     et entre les deux, 5 % de la largeur. Donne la classe px-marge. */
+  --spacing-marge: clamp(20px, 5vw, 52px);
+
   --color-noir: #121212;
   --color-creme: #f4efe4;
   --color-or: #e0bc63;

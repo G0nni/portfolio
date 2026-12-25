@@ -11,7 +11,7 @@ const dernier = impair ? projets.at(-1) : undefined;
 
 <!-- Le fond suit le livre ouvert, avec --pale. -->
 <section class="bg-(--pale) text-encre transition-colors duration-[350ms]">
-  <div class="mx-auto flex max-w-[1240px] flex-col gap-14 px-5 py-24 md:px-13">
+  <div class="mx-auto flex max-w-[1240px] flex-col gap-14 px-marge py-24">
     <h2 class="text-[clamp(36px,4.4vw,56px)] leading-none font-extrabold tracking-[-0.03em]">Fait pour les autres</h2>
     {parDeux.length > 0 && (
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-x-10 gap-y-14">

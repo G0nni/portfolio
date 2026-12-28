@@ -6,7 +6,7 @@ import type { ImageMetadata } from 'astro';
 import soso from '../assets/soso.png';
 import eva from '../assets/eva.png';
 import clement from '../assets/clement.png';
-import dylan from '../assets/dylan.jpg';
+import dylan from '../assets/dylan.png';
 
 export interface Projet {
   nom: string;

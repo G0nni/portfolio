@@ -3,9 +3,9 @@
 // Les projets vont par deux ; s'il en reste un seul à la fin, il prend toute la largeur.
 
 import type { ImageMetadata } from 'astro';
-import soso from '../assets/soso.jpg';
-import eva from '../assets/eva.jpg';
-import clement from '../assets/clement.jpg';
+import soso from '../assets/soso.png';
+import eva from '../assets/eva.png';
+import clement from '../assets/clement.png';
 import dylan from '../assets/dylan.jpg';
 
 export interface Projet {

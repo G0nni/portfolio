@@ -6,6 +6,7 @@ import type { ImageMetadata } from 'astro';
 import soso from '../assets/soso.jpg';
 import eva from '../assets/eva.jpg';
 import clement from '../assets/clement.jpg';
+import dylan from '../assets/dylan.jpg';
 
 export interface Projet {
   nom: string;
@@ -36,5 +37,12 @@ export const projets: Projet[] = [
     lien: 'https://cv.nilux.app',
     image: clement,
     alt: "Page d'accueil de cv.nilux.app",
+  },
+  {
+    nom: 'Dylan Lefebvre',
+    texte: 'Administrateur systèmes et réseaux, et un ami. Son CV en fiche de personnage de jeu de rôle.',
+    lien: 'https://g0nni.github.io/dylan-lefebvre-portfolio',
+    image: dylan,
+    alt: "Page d'accueil du portfolio de Dylan Lefebvre",
   },
 ];

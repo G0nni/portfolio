@@ -27,10 +27,13 @@ const rubriques = [
     </div>
 
     <!-- Les deux points avancent vers le carré doré en suivant le défilement. -->
+    <!-- La bande prend toute la largeur ; le rail, lui, reste aligné sur le contenu. -->
     <div class="piste" aria-hidden="true">
-      <span class="carre"></span>
-      <span class="point arriere"></span>
-      <span class="point avant"></span>
+      <div class="rail">
+        <span class="carre"></span>
+        <span class="point arriere"></span>
+        <span class="point avant"></span>
+      </div>
     </div>
   </div>
 </header>
@@ -98,6 +101,14 @@ const rubriques = [
     transition: opacity 0.3s;
   }
   .barre[data-descendu] .piste { opacity: 1; }
+
+  /* Même largeur que la ligne du dessus : 1360px, ou 1700px avec le zoom des grands écrans. */
+  .rail {
+    position: absolute;
+    inset: 0;
+    margin-inline: auto;
+    max-width: calc(1360px * var(--zoom));
+  }
 
   .carre, .point {
     position: absolute;

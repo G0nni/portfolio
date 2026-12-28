@@ -38,8 +38,19 @@
 
 html { scroll-behavior: smooth; }
 
-/* Pour que la navbar ne cache pas le haut des rubriques. */
-#projets, #atelier, #contact { scroll-margin-top: 60px; }
+/* Grands écrans : à partir de 2200px, le contenu grossit d'un quart.
+   Le fond des sections garde toute la largeur : seul le bloc du milieu est zoomé.
+   --zoom sert aussi à la navbar, pour aligner les points sur le contenu. */
+:root { --zoom: 1; }
+@media (min-width: 2200px) {
+  :root { --zoom: 1.25; }
+  #barre > div:first-child,
+  main > section > div,
+  footer > div { zoom: var(--zoom); }
+}
+
+/* Pour que la navbar ne cache pas le haut des rubriques : sa hauteur, 68px, zoom compris. */
+#projets, #atelier, #contact { scroll-margin-top: calc(68px * var(--zoom)); }
 #serie { scroll-margin-top: 140px; }
 
 a:focus-visible,

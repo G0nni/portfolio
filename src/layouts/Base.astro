@@ -1,20 +1,38 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import photo from '../assets/photo.jpg';
 import '../styles/refonte.css';
 
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean; // pour la 404 : pas dans les moteurs de recherche, pas d'adresse canonique
 }
 
 const {
   title,
-  description = 'Je fais des sites et des applis, près de Tarbes ou à distance.',
+  description = 'Nicolas Cros (Gonni), développeur web et mobile près de Tarbes ou à distance. Sites, applis, et Tomelier, une app pour suivre ses séries de romans.',
+  noindex = false,
 } = Astro.props;
 
 // L'image et l'adresse affichées quand on partage un lien vers le site.
+// L'adresse sert aussi de canonique : celle que les moteurs doivent retenir.
 const ogImage = new URL('/images/partage.png', Astro.site).toString();
 const ogUrl = new URL(Astro.url.pathname, Astro.site).toString();
+
+// Sur l'accueil, une fiche « Person » lisible par les moteurs de recherche (JSON-LD).
+const accueil = Astro.url.pathname === '/';
+const portrait = await getImage({ src: photo, width: 400, format: 'jpg' });
+const personne = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Nicolas Cros',
+  alternateName: 'Gonni',
+  jobTitle: 'Développeur web et mobile',
+  url: Astro.site?.toString(),
+  image: new URL(portrait.src, Astro.site).toString(),
+  sameAs: ['https://github.com/G0nni', 'https://www.linkedin.com/in/nicolas-cros/'],
+};
 ---
 
 <!doctype html>
@@ -23,6 +41,7 @@ const ogUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={ogUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -41,6 +60,7 @@ const ogUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <Font cssVariable="--font-gabarito" preload />
     <Font cssVariable="--font-fraunces" />
     <title>{title}</title>
+    {accueil && <script type="application/ld+json" set:html={JSON.stringify(personne)} />}
   </head>
   <body class="bg-noir text-xl leading-normal text-creme antialiased">
     <slot />
